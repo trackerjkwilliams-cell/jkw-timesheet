@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JKW Timesheet</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Timesheet">
+<meta name="theme-color" content="#092049">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAACeCAMAAAAbpsDqAAAAwFBMVEVgb4mCfTxSW1//9o8kMzsfNWU7RDdaXTf31BbPw3Tn48n+/v732C8KIUkCGUQAEj3+4y6Nl6ozRmhpd5BYaIRHWHZ3g5rm6e2xuMUlOFb99tD65G/P1NuapLT76pAACjfEydPY2+L43Umjq7u8ws388bYcMVfNuDSCjaL54VhRYX0pPWD77qhTWUHd4OblyzF4dj2Mhjs+UHC2pjY8RkVETUKosL6nmjgACkuckjh+iqBkZkDArjTaxDNeYUBoaT4st0vYAAAAQHRSTlP/////////////////////////////////////////////////////////////////////////////////////73leyQAAE2RJREFUeNrtnQlX4soSgLnLWyWdHRKFAQQFRcVxHcf77vz/f/USkl6rOgQICFp1zvO+yQJIf9beldYJCcka0qKvgISAISFgSAgYEgKGhIAhISFgSAgYEgKGhIAhIWBICJivIaenFzc334gBAqYWLWft9mLR/jcBQ8DUkIsMl5yXNvFCwKyWm/N2KWdEAAGzyhZ9y0DxFktezgkAAma169L22o+PS2BOCQACptIWXeWYeNPX6ZKXC1p/AqZCvi1dF6/9+pj9aJPDS8CstEW5TN+mHjm8BMyKMPqKx0XT10K9kMNLwKywRaV45X/J4SVgqm2RLuTwEjCoLTozNUsh5PASMFgYLW2RN32fSl7I4SVgoC36pjou97cKL1e08ARMleviPT5/V20SrTsBY9iiK81jydSL6sJQgETA6Lbo3AiJpprLe0PLTsCsDKMpQCJg0DD6agUuFCARMFJMW1QaIo8LVQQImApb5LV/PWWxtPf6dPucy+3zO3d4o5jLiBj4msBcANfFe0yf89yLd/uDFfLjb69weHuuy1w3/+F0iYGvCAyIi9re4tb5vjRC7ZQ5hbC3P4rLxy4/EhMCXw8YNaUr5M15XhQuzNThwLj/Ke8IOTBuSAh8NWAusDA6Uy9v3ON9FQom5fc8CITGhMDXAubmHI2dF9MFT9V594KOqLypK3SO0yMEvhAwMKXbRpoZngUwfnnfEOocks8PzMqUbqlsnDJGcgeT8k5fuDDXRMBXAWZ1SpfXkW6X8q/rKOQhdCSAmREBXwMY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">
+<style>
+:root{--navy:#092049;--navy2:#13306b;--yellow:#F8D930;--bg:#eef1f6;--grey:#6b7590;--red:#c62828;--green:#1b7f3b;--amber:#ef8f00;--line:#d5dbe8;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{min-height:100vh;background:var(--bg);color:var(--navy);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
+input,select,textarea{font:inherit;font-size:18px;color:var(--navy)}
+header{display:flex;align-items:center;gap:14px;padding:10px 20px;background:#fff;border-bottom:6px solid var(--yellow);position:sticky;top:0;z-index:5}
+header img{height:50px}
+header .title{flex:1 1 auto;font-weight:800;font-size:23px;line-height:1.1}
+header .title small{display:block;font-weight:600;font-size:15px;color:var(--grey)}
+.sync{padding:8px 14px;border-radius:30px;font-size:14px;font-weight:700;background:var(--green);color:#fff;border:0;white-space:nowrap}
+.sync.wait{background:var(--amber)}.sync.demo{background:var(--grey)}.sync.err{background:var(--red)}
+.iconbtn{width:52px;height:52px;flex:none;border-radius:14px;border:2px solid var(--navy);background:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.demoBanner{background:#fff4c2;text-align:center;font-weight:700;padding:8px;font-size:15px}
+nav.tabs{display:flex;background:var(--navy);padding:0 12px;gap:4px;overflow-x:auto}
+nav.tabs button{flex:none;border:0;background:none;color:#c9d3ea;padding:14px 18px 10px;font-size:19px;font-weight:800;border-bottom:6px solid transparent;white-space:nowrap}
+nav.tabs button.on{color:#fff;border-bottom-color:var(--yellow)}
+main{padding:16px 20px 120px;max-width:1100px;margin:0 auto}
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-bottom:14px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 8px rgba(9,32,73,.12);margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:21px}
+.who{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.who label{font-weight:800;font-size:17px}
+select.big,input.big{min-height:56px;padding:8px 14px;border:2px solid #b8c1d6;border-radius:12px;background:#fff;width:100%}
+.who select{flex:1 1 220px}
+.weeknav{display:flex;align-items:center;gap:8px;margin:4px 0 10px}
+.weeknav b{flex:1;text-align:center;font-size:18px}
+.navbtn{min-width:52px;min-height:52px;border-radius:12px;border:2px solid var(--navy);background:#fff;font-size:22px;font-weight:800}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 2px;text-align:center;min-height:78px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.day small{font-size:13px;font-weight:700;color:var(--grey)}
+.day b{font-size:20px}
+.day i{font-style:normal;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.day.on{border-color:var(--navy);background:var(--navy);color:#fff;box-shadow:inset 0 -6px 0 var(--yellow)}
+.day.on small{color:#c9d3ea}
+.day.today:not(.on){border-color:var(--yellow);border-width:3px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:transparent}
+.dot.submitted{background:var(--yellow);box-shadow:0 0 0 1px #c9a800}.dot.approved{background:var(--green)}.dot.query{background:var(--red)}
+.daytot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+.daytot h2{margin:0;font-size:24px}
+.daytot .tot{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.daytot .tot small{font-size:15px;color:var(--grey);font-weight:600}
+.line{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 2px 8px rgba(9,32,73,.12);margin-bottom:10px;border-left:10px solid var(--yellow);width:100%;text-align:left;border-top:0;border-right:0;border-bottom:0}
+.line .hrs{flex:none;font-size:28px;font-weight:800;min-width:72px;font-variant-numeric:tabular-nums}
+.line .hrs small{font-size:14px;color:var(--grey)}
+.line .tx{flex:1;display:flex;flex-direction:column}
+.line .tx b{font-size:18px}
+.line .tx span{font-size:15px;color:var(--grey);font-weight:600}
+.line .go{font-size:26px;font-weight:800;color:var(--grey)}
+.line.locked{border-left-color:var(--green)}
+.status{display:block;border-radius:14px;padding:10px 14px;font-weight:700;margin:8px 0}
+.status.approved{background:#e3f4e8;color:var(--green)}
+.status.query{background:#fde8e8;color:var(--red)}
+.status.submitted{background:var(--yellow);color:var(--navy)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{min-height:60px;border-radius:16px;font-size:19px;font-weight:800;border:0;padding:0 20px;flex:1 1 200px}
+.btn.pri{background:var(--navy);color:#fff}
+.btn.yel{background:var(--yellow)}
+.btn.sec{background:#e3e7f0}
+.btn.red{background:var(--red);color:#fff}
+.btn.grn{background:var(--green);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.empty{color:var(--grey);font-size:17px;padding:22px;text-align:center;background:#fff;border-radius:16px;border:2px dashed #b8c1d6}
+.overlay{position:fixed;inset:0;background:rgba(9,32,73,.6);display:none;align-items:flex-start;justify-content:center;z-index:20;padding:24px 14px;overflow:auto}
+.overlay.show{display:flex}
+.modal{background:#fff;border-radius:22px;width:min(640px,100%);padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.modal h2{margin:0 0 4px;font-size:26px;line-height:1.1}
+.modal .sub{color:var(--grey);font-weight:600;border-bottom:5px solid var(--yellow);padding-bottom:10px;margin-bottom:4px}
+.modal label.f{display:block;font-weight:800;font-size:17px;margin:16px 0 6px}
+.modal label.f small{font-weight:500;color:var(--grey)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.opt{min-height:60px;border-radius:14px;border:2px solid var(--navy);background:#fff;font-weight:800;font-size:16px;padding:6px 10px;text-align:left}
+.opt small{display:block;font-size:13px;font-weight:600;color:var(--grey)}
+.opt.on{background:var(--navy);color:#fff;box-shadow:inset 0 -6px 0 var(--yellow)}
+.opt.on small{color:#c9d3ea}
+.codes{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto;padding:2px}
+.codes .opt{display:flex;gap:12px;align-items:center;min-height:54px}
+.codes .opt b{flex:none;min-width:64px;font-size:18px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:64px;height:64px;border-radius:16px;border:2px solid var(--navy);background:#fff;font-size:30px;font-weight:800;flex:none}
+.stepper input{flex:1;text-align:center;font-size:34px;font-weight:800;min-height:64px;border:2px solid #b8c1d6;border-radius:16px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{min-height:46px;padding:0 16px;border-radius:12px;border:2px solid var(--navy);background:#fff;font-size:17px;font-weight:700}
+.chip.on{background:var(--navy);color:#fff}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.row3 label{font-weight:700;font-size:14px;color:var(--grey);display:block;margin-bottom:4px}
+.row3 input,.row3 select{width:100%;min-height:52px;border:2px solid #b8c1d6;border-radius:12px;padding:6px 8px;background:#fff;font-size:17px}
+textarea.big{width:100%;min-height:70px;padding:10px 14px;border:2px solid #b8c1d6;border-radius:12px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:none;border-color:var(--navy);box-shadow:0 0 0 4px rgba(248,217,48,.7)}
+.err{color:var(--red);font-weight:700;min-height:22px;margin-top:10px}
+.note{font-size:14px;color:var(--grey);margin-top:6px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(160px);transition:transform .25s;background:var(--navy);color:#fff;border-radius:18px;padding:12px 12px 12px 22px;display:flex;align-items:center;gap:18px;font-size:18px;font-weight:700;z-index:30;box-shadow:0 8px 30px rgba(0,0,0,.35);max-width:94vw;border-left:10px solid var(--yellow)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast button{min-height:50px;padding:0 20px;border-radius:12px;border:0;background:var(--yellow);font-weight:800;font-size:17px}
+.toast button[hidden]{display:none}
+.roles{display:grid;gap:10px;margin-top:10px}
+.rolebtn{min-height:70px;border-radius:16px;border:3px solid var(--navy);background:#fff;text-align:left;padding:10px 16px;font-size:20px;font-weight:800}
+.rolebtn small{display:block;font-size:14px;color:var(--grey);font-weight:600}
+#ovLogin{background:var(--navy);align-items:center}
+.modal.login img{display:block;height:58px;margin:0 auto 10px}
+.modal.login h2{text-align:center;border-bottom:5px solid var(--yellow);padding-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 2px 8px rgba(9,32,73,.12)}
+.kpi b{display:block;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--grey);font-weight:700}
+.kpi.warn b{color:var(--red)}
+.wk{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(7,minmax(0,1fr)) minmax(0,1fr);gap:4px;align-items:center;font-variant-numeric:tabular-nums}
+.wk>div{padding:8px 4px;text-align:center;border-radius:8px}
+.wk .h{font-size:13px;font-weight:800;color:var(--grey)}
+.wk .n{text-align:left;font-weight:800}
+.wk .c{background:#f3f5f9;font-weight:700;cursor:pointer;border:0;font-size:16px;padding:10px 2px;border-radius:8px}
+.wk .c.submitted{background:var(--yellow);color:var(--navy)}.wk .c.approved{background:#e3f4e8;color:var(--green)}.wk .c.query{background:#fde8e8;color:var(--red)}
+.wk .c.none{background:none;color:#b8c1d6;cursor:default}
+.wk .t{font-weight:800;font-size:18px}
+.bars .r{margin:10px 0}
+.bars .lab{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px}
+.bars .lab span:last-child{font-variant-numeric:tabular-nums}
+.bars .track{height:22px;background:#e3e7f0;border-radius:6px;overflow:hidden;margin-top:4px}
+.bars .track i{display:block;height:100%;background:var(--navy2)}
+.bars .r:nth-child(odd) .track i{background:var(--navy)}
+.dash{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.scroll{overflow-x:auto;border-radius:14px;box-shadow:0 2px 8px rgba(9,32,73,.12)}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:15px}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px;font-weight:700;white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.lst{display:flex;flex-direction:column;gap:6px}
+.lst .it{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:8px;align-items:center}
+.lst input{min-height:48px;border:2px solid #b8c1d6;border-radius:10px;padding:6px 10px;font-size:16px;width:100%}
+.lst .x{width:48px;height:48px;border-radius:10px;border:2px solid var(--red);background:#fff;color:var(--red);font-weight:800;font-size:20px}
+.add{margin-top:10px;min-height:50px;border-radius:12px;border:2px dashed var(--navy);background:#fffbe6;font-weight:800;padding:0 16px}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:14px;font-weight:800;background:#e3e7f0}
+.pill.approved{background:#e3f4e8;color:var(--green)}.pill.query{background:#fde8e8;color:var(--red)}.pill.submitted{background:var(--yellow);color:var(--navy)}
+.calc{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px;padding:12px 16px;background:var(--navy);color:#fff;border-radius:14px;font-weight:700;box-shadow:inset 0 -6px 0 var(--yellow)}
+.calc b{font-size:32px;font-variant-numeric:tabular-nums}
+.row3 input[type=time],#dStart,#dFinish{font-size:19px;min-height:60px}
+.row3.times{grid-template-columns:repeat(2,minmax(0,1fr))}
+.row3.times>div:last-child{grid-column:1/-1}
+.alloc{display:flex;justify-content:space-between;font-weight:700;font-size:16px}
+.alloc b{font-size:20px;font-variant-numeric:tabular-nums}
+.track.big{height:16px;background:#e3e7f0;border-radius:8px;overflow:hidden;margin:6px 0 10px}
+.track.big i{display:block;height:100%;background:var(--amber)}
+.track.big i.ok{background:var(--green)}.track.big i.over{background:var(--red)}
+.regtag{display:inline-flex;align-items:center;min-height:56px;padding:0 16px;border-radius:12px;background:var(--navy);color:#fff;font-weight:800}
+.lst .it.reg{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto}
+.dot.part{background:linear-gradient(90deg,var(--green) 50%,var(--yellow) 50%)}
+.wk .c.part{background:linear-gradient(90deg,#c9ebd3 50%,var(--yellow) 50%);color:var(--navy)}
+.pill.part,.status.part{background:linear-gradient(90deg,#c9ebd3 50%,var(--yellow) 50%);color:var(--navy)}
+.lok{min-height:44px;border-radius:10px;border:0;background:var(--green);color:#fff;font-weight:800;padding:0 14px;white-space:nowrap}
+.lok:disabled{opacity:.35}
+.lunok{min-height:44px;border-radius:10px;border:2px solid var(--green);background:#fff;color:var(--green);font-weight:800;padding:0 10px;white-space:nowrap}
+tr.okrow td{background:#eef8f1}
+.line .okb{flex:none;background:var(--green);color:#fff;border-radius:10px;padding:4px 10px;font-size:14px;font-weight:800}
+.fixbar{background:var(--yellow);border-radius:16px;padding:12px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800}
+.fixbar span{flex:1 1 240px}
+.fixbar .btn{flex:0 1 auto;min-height:52px;font-size:17px}
+.notice{background:#fff;border-left:8px solid var(--yellow);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(9,32,73,.12);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.notice div{flex:1 1 240px}.notice b{display:block}.notice small{color:var(--grey);font-weight:600}
+.notice button{min-height:48px;border-radius:12px;border:0;background:var(--navy);color:#fff;font-weight:800;padding:0 18px}
+.edited{font-size:14px;color:var(--grey);font-weight:700;margin:4px 0 8px}
+.flagbox{background:#fde8e8;color:var(--red);font-weight:800;border-radius:12px;padding:10px 14px;margin-bottom:10px;border-left:8px solid var(--red)}
+.okbox{background:#e3f4e8;color:var(--green);font-weight:800;border-radius:12px;padding:10px 14px;margin-bottom:10px}
+.dot.flag{background:var(--red);border-radius:2px}
+.wk .c.flag{background:#fff3dc;color:#a35b00;box-shadow:inset 0 0 0 2px var(--amber)}
+.card .stepper input:disabled,.card .row3 input:disabled{background:#f3f5f9}
+.lgf input{width:100%;min-height:58px;border:2px solid #b8c1d6;border-radius:12px;padding:8px 14px;font-size:19px}
+.lgerr{color:var(--red);font-weight:700;min-height:22px;margin-top:10px}
+.lgnote{font-size:14px;color:var(--grey);margin-top:14px;text-align:center}
+.signed{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.signed b{font-size:19px}
+.ppl{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.pr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px}
+.pr input,.pr select{min-height:46px;border:2px solid #b8c1d6;border-radius:10px;padding:6px 10px;font-size:16px;width:100%;background:#fff}
+.pr .chk{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;white-space:nowrap}
+.pr .chk input{width:22px;min-height:22px}
+.pr .pw{min-height:46px;border-radius:10px;border:0;background:#e3e7f0;font-weight:800;font-size:14px;padding:0 12px;white-space:nowrap}
+.pr .pw.none{background:var(--yellow)}
+.pr .x{width:46px;height:46px;border-radius:10px;border:2px solid var(--red);background:#fff;color:var(--red);font-weight:800;font-size:20px}
+.pr small{grid-column:1/-1;color:var(--grey);font-size:13px;font-weight:600;margin-top:-2px}
+.pr.notjkw{background:#f6f7fa}
+.sample{font-size:13px;color:var(--grey);margin:4px 0 12px}
+@media (max-width:640px){
+.lst .it.reg{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}.lst .it.reg input:first-child{grid-column:1/-1}
+.pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pr .x{justify-self:end}
+header{gap:10px;padding:8px 10px}
+header img{height:30px}
+header .title{font-size:17px}
+header .title small{display:none}
+.kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi{padding:10px}
+.kpi b{font-size:26px}
+.kpi span{font-size:12px}
+.sync{padding:6px 10px;font-size:12px}
+.iconbtn{width:44px;height:44px;font-size:13px}
+nav.tabs button{font-size:16px;padding:12px 12px 8px}
+main{padding:12px 10px 120px}
+.days{gap:4px}
+.day{padding:6px 0;min-height:70px;border-radius:10px}
+.day b{font-size:17px}.day i{font-size:12px}.day small{font-size:11px}
+.overlay{padding:8px}
+.modal{padding:16px;border-radius:18px}
+.modal h2{font-size:22px}
+.opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.toast{left:8px;right:8px;transform:translateY(160px);max-width:none;font-size:16px}
+.toast.show{transform:translateY(0)}
+.wk{font-size:13px;grid-template-columns:minmax(0,1.3fr) repeat(7,minmax(0,1fr)) minmax(0,1fr)}
+.wk .c{font-size:13px;padding:8px 0}
+.wk .t{font-size:15px}
+.lst .it{grid-template-columns:minmax(0,1fr) auto}
+.lst .it input:nth-child(2){grid-column:1}
+.lst .it .x{grid-row:1 / span 2;grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <img alt="JK Williams" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAACeCAMAAAAbpsDqAAAAwFBMVEVgb4mCfTxSW1//9o8kMzsfNWU7RDdaXTf31BbPw3Tn48n+/v732C8KIUkCGUQAEj3+4y6Nl6ozRmhpd5BYaIRHWHZ3g5rm6e2xuMUlOFb99tD65G/P1NuapLT76pAACjfEydPY2+L43Umjq7u8ws388bYcMVfNuDSCjaL54VhRYX0pPWD77qhTWUHd4OblyzF4dj2Mhjs+UHC2pjY8RkVETUKosL6nmjgACkuckjh+iqBkZkDArjTaxDNeYUBoaT4st0vYAAAAQHRSTlP/////////////////////////////////////////////////////////////////////////////////////73leyQAAE2RJREFUeNrtnQlX4soSgLnLWyWdHRKFAQQFRcVxHcf77vz/f/USkl6rOgQICFp1zvO+yQJIf9beldYJCcka0qKvgISAISFgSAgYEgKGhIAhISFgSAgYEgKGhIAhIWBICJivIaenFzc334gBAqYWLWft9mLR/jcBQ8DUkIsMl5yXNvFCwKyWm/N2KWdEAAGzyhZ9y0DxFktezgkAAma169L22o+PS2BOCQACptIWXeWYeNPX6ZKXC1p/AqZCvi1dF6/9+pj9aJPDS8CstEW5TN+mHjm8BMyKMPqKx0XT10K9kMNLwKywRaV45X/J4SVgqm2RLuTwEjCoLTozNUsh5PASMFgYLW2RN32fSl7I4SVgoC36pjou97cKL1e08ARMleviPT5/V20SrTsBY9iiK81jydSL6sJQgETA6Lbo3AiJpprLe0PLTsCsDKMpQCJg0DD6agUuFCARMFJMW1QaIo8LVQQImApb5LV/PWWxtPf6dPucy+3zO3d4o5jLiBj4msBcANfFe0yf89yLd/uDFfLjb69weHuuy1w3/+F0iYGvCAyIi9re4tb5vjRC7ZQ5hbC3P4rLxy4/EhMCXw8YNaUr5M15XhQuzNThwLj/Ke8IOTBuSAh8NWAusDA6Uy9v3ON9FQom5fc8CITGhMDXAubmHI2dF9MFT9V594KOqLypK3SO0yMEvhAwMKXbRpoZngUwfnnfEOocks8PzMqUbqlsnDJGcgeT8k5fuDDXRMBXAWZ1SpfXkW6X8q/rKOQhdCSAmREBXwMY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">
+  <div class="title">Timesheet<small id="subLbl">Hours, site and job code</small></div>
+  <button class="sync demo" id="syncPill">Connecting…</button>
+  <button class="iconbtn" id="btnRole" aria-label="Sign out" style="width:auto;padding:0 12px" hidden>Sign out</button>
+</header>
+<div class="demoBanner" id="demoBanner" hidden></div>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"><div class="empty">Loading…</div></main>
+
+<div class="overlay" id="ovEntry"><div class="modal" id="entryBody"></div></div>
+<div class="overlay" id="ovQuery"><div class="modal">
+  <h2>Query this day</h2>
+  <div class="sub" id="qSub"></div>
+  <label class="f" for="qNote">What needs fixing?</label>
+  <textarea class="big" id="qNote" placeholder="e.g. Tuesday should be on the sewer code"></textarea>
+  <div class="btnrow"><button class="btn sec" id="qCancel">Cancel</button><button class="btn red" id="qSend">Send back to worker</button></div>
+</div></div>
+<div class="overlay" id="ovLogin"><div class="modal login">
+  <img alt="JK Williams" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAACeCAMAAAAbpsDqAAAAwFBMVEVgb4mCfTxSW1//9o8kMzsfNWU7RDdaXTf31BbPw3Tn48n+/v732C8KIUkCGUQAEj3+4y6Nl6ozRmhpd5BYaIRHWHZ3g5rm6e2xuMUlOFb99tD65G/P1NuapLT76pAACjfEydPY2+L43Umjq7u8ws388bYcMVfNuDSCjaL54VhRYX0pPWD77qhTWUHd4OblyzF4dj2Mhjs+UHC2pjY8RkVETUKosL6nmjgACkuckjh+iqBkZkDArjTaxDNeYUBoaT4st0vYAAAAQHRSTlP/////////////////////////////////////////////////////////////////////////////////////73leyQAAE2RJREFUeNrtnQlX4soSgLnLWyWdHRKFAQQFRcVxHcf77vz/f/USkl6rOgQICFp1zvO+yQJIf9beldYJCcka0qKvgISAISFgSAgYEgKGhIAhISFgSAgYEgKGhIAhIWBICJivIaenFzc334gBAqYWLWft9mLR/jcBQ8DUkIsMl5yXNvFCwKyWm/N2KWdEAAGzyhZ9y0DxFktezgkAAma169L22o+PS2BOCQACptIWXeWYeNPX6ZKXC1p/AqZCvi1dF6/9+pj9aJPDS8CstEW5TN+mHjm8BMyKMPqKx0XT10K9kMNLwKywRaV45X/J4SVgqm2RLuTwEjCoLTozNUsh5PASMFgYLW2RN32fSl7I4SVgoC36pjou97cKL1e08ARMleviPT5/V20SrTsBY9iiK81jydSL6sJQgETA6Lbo3AiJpprLe0PLTsCsDKMpQCJg0DD6agUuFCARMFJMW1QaIo8LVQQImApb5LV/PWWxtPf6dPucy+3zO3d4o5jLiBj4msBcANfFe0yf89yLd/uDFfLjb69weHuuy1w3/+F0iYGvCAyIi9re4tb5vjRC7ZQ5hbC3P4rLxy4/EhMCXw8YNaUr5M15XhQuzNThwLj/Ke8IOTBuSAh8NWAusDA6Uy9v3ON9FQom5fc8CITGhMDXAubmHI2dF9MFT9V594KOqLypK3SO0yMEvhAwMKXbRpoZngUwfnnfEOocks8PzMqUbqlsnDJGcgeT8k5fuDDXRMBXAWZ1SpfXkW6X8q/rKOQhdCSAmREBXwMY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">
+  <h2>Timesheet</h2>
+  <div id="loginBody"></div>
+</div></div>
+<div class="overlay" id="ovPw"><div class="modal">
+  <h2>Set a password</h2>
+  <div class="sub" id="pwSub"></div>
+  <label class="f" for="pwNew">Temporary password <small>(tell them this; they'll pick their own the first time they sign in)</small></label>
+  <input class="big" id="pwNew" autocomplete="off">
+  <div class="lgerr" id="pwErr"></div>
+  <div class="btnrow"><button class="btn sec" id="pwCancel">Cancel</button><button class="btn pri" id="pwSave">Save password</button></div>
+</div></div>
+<div class="toast" id="toast"><span id="toastMsg"></span><button id="toastUndo" hidden>UNDO</button></div>
+
+<script>
+{
+/* ---------- Connection: the Apps Script web app behind the JKW Timesheets Google Sheet ---------- */
+const API_URL = 'https://script.google.com/macros/s/AKfycbxXNDGRUhC3SanxT8ZJYbSdX3CwNJ4eo1-d_eVF_pEoD3SzLJKrrg7gTXg1kD-uu-Z6/exec';
+const ROLES = [
+  { k: 'worker', n: 'Worker', d: 'Enter your own hours' },
+  { k: 'super', n: 'Supervisor / foreman', d: 'Enter hours, approve or query the crew\'s days' },
+  { k: 'office', n: 'Office / payroll', d: 'Everything, plus weekly totals, export and setup' }
+];
+const TABS = [
+  { k: 'enter', n: 'My hours', r: ['worker', 'super', 'office'] },
+  { k: 'approve', n: 'Approve', r: ['super', 'office'] },
+  { k: 'report', n: 'Totals & export', r: ['office'] },
+  { k: 'setup', n: 'Setup', r: ['office'] }
+];
+const STATUS = { submitted: 'Saved, waiting for approval', part: 'Partly approved', approved: 'Approved', query: 'Queried' };
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return ymd(d); };
+const monday = s => { const d = parse(s); const w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return ymd(d); };
+const DN = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const nice = s => { const d = parse(s); return DN[(d.getDay() + 6) % 7] + ' ' + d.getDate() + ' ' + MN[d.getMonth()]; };
+const h2 = n => { const v = Math.round((+n || 0) * 100) / 100; return String(v); };
+const sumLines = ls => (ls || []).reduce((a, l) => a + (+l.hours || 0), 0);
+const lsGet = (k, d) => { try { const v = localStorage.getItem('jkwts.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem('jkwts.' + k, JSON.stringify(v)); } catch (e) {} };
+const toMin = t => { if (!t) return null; const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+
+/* ---------- State ---------- */
+const today = ymd(new Date());
+const S = {
+  role: null,
+  uid: null,
+  cfgReady: false,
+  view: 'enter',
+  me: '',
+  week: monday(today),
+  day: today,
+  cfg: { regions: [], sites: [], codes: [], workers: [], machines: [] },
+  meAcct: null,
+  hasOffice: true,
+  loginReady: false,
+  sampleCodes: false,
+  sheets: {},           // id -> {worker,date,lines,status,qnote,by,updated}
+  readOnly: false,
+  approveSite: '',
+  approveStatus: '',
+  region: '',
+  reportSite: '',
+  fixing: null,         // {id, worker, date, orig} while a supervisor fixes someone's day
+  notices: []
+};
+
+/* ---------- Store: the JKW Timesheets Google Sheet, through its Apps Script ---------- */
+const sheetId = (w, d) => w + '_' + d;
+function setSync(cls, txt) { const p = $('syncPill'); p.className = 'sync ' + cls; p.textContent = txt; }
+let token = lsGet('token', '');
+const netErr = e => /fetch|network|load failed|json/i.test(String(e && e.message));
+async function api(action, data) {
+  const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action, token }, data || {})), redirect: 'follow' });
+  const j = await res.json();
+  if (!j.ok) {
+    const out = j.error === 'SIGNED_OUT';
+    if (out && token) signOut('Please sign in again.');
+    const e = new Error(out ? 'Please sign in again.' : j.error); e.signedOut = out; throw e;
+  }
+  return j;
+}
+let saveChain = Promise.resolve(), pending = 0;
+const seqs = {};
+function saveSheet(id, body) {
+  const prev = S.sheets[id], seq = (seqs[id] = (seqs[id] || 0) + 1), cut = id.lastIndexOf('_');
+  if (body) S.sheets[id] = body; else delete S.sheets[id];
+  render();
+  pending++; setSync('wait', 'Saving…');
+  saveChain = saveChain.then(() => api('saveDay', { body: body || null, worker: id.slice(0, cut), date: id.slice(cut + 1) })).then(r => {
+    pending--;
+    if (seqs[id] === seq) { if (r.day) S.sheets[id] = r.day; else delete S.sheets[id]; }
+    if (!pending) setSync('', 'All saved');
+    render(); if (S.view === 'approve') drawDetail();
+  }).catch(e => {
+    pending--;
+    if (e.signedOut) return;
+    if (seqs[id] === seq) { if (prev) S.sheets[id] = prev; else delete S.sheets[id]; }
+    setSync('err', 'Not saved');
+    toast(netErr(e) ? 'Could not save. Check signal and try again.' : e.message);
+    render(); if (S.view === 'approve') drawDetail();
+  });
+  return saveChain;
+}
+let weekReq = 0;
+async function subscribeWeek() {
+  if (!token || !S.uid) return;
+  const from = S.week, to = addDays(S.week, 6), n = ++weekReq;
+  if (!pending) setSync('wait', 'Loading…');
+  try {
+    const r = await api('week', { from, to });
+    if (n !== weekReq || pending) return;
+    for (const k of Object.keys(S.sheets)) { const s = S.sheets[k]; if (s.date >= from && s.date <= to) delete S.sheets[k]; }
+    Object.assign(S.sheets, r.sheets || {});
+    S.notices = r.notices || [];
+    setSync('', 'All saved'); render(); if (S.view === 'approve') drawDetail();
+  } catch (e) { if (!e.signedOut) setSync('err', 'Offline'); }
+}
+setInterval(() => { if (S.uid && !document.hidden && !$('ovEntry').classList.contains('show') && !S.fixing) subscribeWeek(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.uid && !S.fixing) subscribeWeek(); });
+async function loadCfg() {
+  const r = await api('boot');
+  S.cfg = Object.assign({ regions: [], sites: [], codes: [], workers: [], machines: [] }, r.cfg);
+  S.meAcct = r.me; S.uid = r.me.id; S.sampleCodes = r.sampleCodes; S.registerUrl = r.registerUrl; S.sheetUrl = r.sheetUrl;
+  S.cfgReady = true;
+}
+async function boot() {
+  render();
+  if (!API_URL) { $('main').innerHTML = '<div class="empty">The timesheet isn\'t connected to its Google Sheet yet.</div>'; setSync('err', 'Not set up'); return; }
+  if (!token) return showStatusThenLogin();
+  setSync('wait', 'Loading…');
+  try { await loadCfg(); render(); subscribeWeek(); }
+  catch (e) {
+    if (e.signedOut) return;
+    setSync('err', 'Offline');
+    $('main').innerHTML = '<div class="empty">Can\'t reach the timesheet. Check signal, then <button class="btn pri" id="retry" style="flex:none;margin-top:12px;width:100%">Try again</button></div>';
+    $('retry').onclick = boot;
+  }
+}
+
+/* ---------- UI shell ---------- */
+let toastT = null, undoFn = null;
+function toast(msg, undo) {
+  $('toastMsg').textContent = msg; undoFn = undo || null; $('toastUndo').hidden = !undo;
+  $('toast').classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('show'), 5000);
+}
+$('toastUndo').addEventListener('click', () => { if (undoFn) undoFn(); undoFn = null; $('toast').classList.remove('show'); });
+/* ---------- Sign in ----------
+   Usernames and passwords are checked by the Apps Script on Google's side; passwords are stored scrambled in the sheet.
+   A phone stays signed in (see Settings tab) until Sign out. */
+const uname = n => String(n || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]/g, '').trim().split(/\s+/).filter(Boolean).join('.');
+const userOf = w => String(w.user || uname(w.name)).toLowerCase();
+const account = () => (S.uid && S.cfg.workers.find(w => w.id === S.uid)) || (S.meAcct && S.meAcct.id === S.uid ? S.meAcct : null);
+function signOut(msg) {
+  if (token && API_URL) { const t = token; fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'logout', token: t }) }).catch(() => {}); }
+  token = ''; lsSet('token', '');
+  S.fixing = null; S.notices = []; S.uid = null; S.me = ''; S.role = null; S.meAcct = null; S.cfgReady = false; S.sheets = {};
+  S.cfg = { regions: [], sites: [], codes: [], workers: [], machines: [] };
+  $('ovEntry').classList.remove('show');
+  showStatusThenLogin(msg);
+}
+async function showStatusThenLogin(msg) {
+  S.loginReady = false; render(); setSync('demo', 'Signed out');
+  try { const r = await api('status'); S.hasOffice = r.hasOffice; } catch (e) { S.hasOffice = true; }
+  S.loginReady = true; showLogin(); if (msg) lgErr(msg);
+}
+function lgErr(t) { const e = $('lgErr'); if (e) e.textContent = t; }
+let lgMode = 'login';
+function showLogin(mode) {
+  lgMode = mode || (S.hasOffice ? 'login' : 'first');
+  const f = (id, l, type, ac, v) => `<label class="f" for="${id}">${l}</label><div class="lgf"><input id="${id}" type="${type}" autocomplete="${ac}" autocapitalize="none" spellcheck="false" value="${esc(v || '')}"></div>`;
+  let h;
+  if (lgMode === 'first') h = `<p class="note" style="font-size:16px">No one can sign in yet. Set up the first office login. You can then give everyone else a username and password in Setup.</p>${f('lgName', 'Your name <small>(as it is in the JKW Register, if you\'re in it)</small>', 'text', 'name')}${f('lgUser', 'Username', 'text', 'username')}${f('lgPw', 'Password <small>(at least 6 characters)</small>', 'password', 'new-password')}${f('lgPw2', 'Password again', 'password', 'new-password')}<div class="lgerr" id="lgErr"></div><div class="btnrow"><button class="btn pri" id="lgGo">Create office login</button></div>`;
+  else if (lgMode === 'change') { const a = account(); h = `<p class="note" style="font-size:16px">Hi ${esc(a ? a.name : '')}. Pick your own password. Only you should know it.</p>${f('lgPw', 'New password <small>(at least 6 characters)</small>', 'password', 'new-password')}${f('lgPw2', 'New password again', 'password', 'new-password')}<div class="lgerr" id="lgErr"></div><div class="btnrow"><button class="btn sec" id="lgOut">Cancel</button><button class="btn pri" id="lgGo">Save password</button></div>`; }
+  else h = `<p class="note" style="font-size:16px;text-align:center">Sign in with your JKW username and password.</p>${f('lgUser', 'Username', 'text', 'username', lsGet('lastUser', ''))}${f('lgPw', 'Password', 'password', 'current-password')}<div class="lgerr" id="lgErr"></div><div class="btnrow"><button class="btn pri" id="lgGo">Sign in</button></div><p class="lgnote">Forgotten your password? Ask the office to reset it.</p>`;
+  $('loginBody').innerHTML = h; $('ovLogin').classList.add('show');
+  const first = $('loginBody').querySelector('input' + (lgMode === 'login' && lsGet('lastUser', '') ? '#lgPw' : '')); if (first) setTimeout(() => first.focus(), 50);
+}
+async function startSession(r) { token = r.token; lsSet('token', token); S.uid = r.me.id; S.meAcct = r.me; await loadCfg(); subscribeWeek(); }
+let lgBusy = false;
+async function lgSubmit() {
+  if (lgBusy) return;
+  const v = id => ($(id) || {}).value || '';
+  lgBusy = true; const go = $('lgGo'); if (go) go.disabled = true;
+  try {
+    if (lgMode === 'login') {
+      const u = v('lgUser').trim().toLowerCase(), p = v('lgPw');
+      if (!u || !p) return lgErr('Enter your username and password.');
+      lgErr('Signing in…');
+      const r = await api('login', { user: u, pw: p });
+      lsSet('lastUser', u); await startSession(r);
+      if (r.me.mustChange) return showLogin('change');
+    } else {
+      const p = v('lgPw'), p2 = v('lgPw2');
+      if (lgMode === 'first' && (!v('lgName').trim() || !v('lgUser').trim())) return lgErr('Enter your name and a username.');
+      if (p.length < 6) return lgErr('Use at least 6 characters.');
+      if (p !== p2) return lgErr('The two passwords are different.');
+      lgErr('Saving…');
+      if (lgMode === 'first') { const r = await api('firstSetup', { name: v('lgName').trim(), user: v('lgUser').trim(), pw: p }); lsSet('lastUser', r.me.user); await startSession(r); toast('Office login created'); }
+      else { await api('setMyPw', { pw: p }); const a = account(); if (a) a.mustChange = false; if (S.meAcct) S.meAcct.mustChange = false; toast('Password saved'); }
+    }
+    $('ovLogin').classList.remove('show'); S.view = 'enter'; render();
+  } catch (e) { if (!e.signedOut || lgMode === 'login') lgErr(netErr(e) ? 'Can\'t reach the timesheet. Check signal and try again.' : e.message); }
+  finally { lgBusy = false; const g = $('lgGo'); if (g) g.disabled = false; }
+}
+$('loginBody').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'lgGo') lgSubmit(); else if (b.id === 'lgOut') signOut(); });
+$('loginBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); lgSubmit(); } });
+$('btnRole').addEventListener('click', () => signOut());
+/* Office sets a temporary password */
+let pwId = null;
+function openPw(i) {
+  const w = S.cfg.workers[i]; pwId = w.id;
+  $('pwSub').textContent = w.name + ' · username ' + userOf(w);
+  $('pwNew').value = 'jkw' + String(Math.floor(100000 + Math.random() * 900000)); $('pwErr').textContent = '';
+  $('ovPw').classList.add('show'); $('pwNew').select();
+}
+$('pwCancel').addEventListener('click', () => $('ovPw').classList.remove('show'));
+$('pwSave').addEventListener('click', async () => {
+  const p = $('pwNew').value; if (p.length < 6) { $('pwErr').textContent = 'Use at least 6 characters.'; return; }
+  $('pwSave').disabled = true;
+  try {
+    await api('setPw', { id: pwId, pw: p });
+    const w = S.cfg.workers.find(x => x.id === pwId); if (w) { w.hasPw = true; w.mustChange = w.id !== S.uid; }
+    $('ovPw').classList.remove('show'); toast('Password set for ' + (w ? w.name : '')); render();
+  } catch (e) { $('pwErr').textContent = netErr(e) ? 'Can\'t reach the timesheet. Try again.' : e.message; }
+  finally { $('pwSave').disabled = false; }
+});
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { if (S.fixing) { toast('Tap Done or Undo my changes first'); return; } S.view = b.dataset.tab; render(); scrollTo(0, 0); } });
+
+const workerName = id => (S.cfg.workers.find(w => w.id === id) || {}).name || 'Unknown worker';
+/* Regions: each job sits in one region; office and supervisors can be limited to one region */
+const regionNames = () => (S.cfg.regions || []).map(r => r.name).filter(Boolean);
+const defRegion = () => regionNames().includes('Brisbane') ? 'Brisbane' : (regionNames()[0] || '');
+const siteRegion = id => { const st = S.cfg.sites.find(x => x.id === id); return st && st.region && regionNames().includes(st.region) ? st.region : defRegion(); };
+const myRegion = () => { const a = account(); return a && a.region && regionNames().includes(a.region) ? a.region : ''; };
+const viewRegion = () => myRegion() || S.region || '';
+const sitesInView = () => S.cfg.sites.filter(st => !viewRegion() || siteRegion(st.id) === viewRegion());
+const sheetInView = sh => !viewRegion() || !sh.lines || !sh.lines.length || sh.lines.some(l => siteRegion(l.site) === viewRegion());
+function regionBar() {
+  const mine = myRegion();
+  if (mine) return `<span class="regtag">Region: ${esc(mine)}</span>`;
+  return `<select class="big" id="regSel" style="max-width:220px"><option value="">All regions</option>${regionNames().map(r => `<option ${r === S.region ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select>`;
+}
+const siteName = id => (S.cfg.sites.find(s => s.id === id) || {}).name || id || '';
+const MCATS = { CM: 'Compactors', CR: 'Crushers', DT: 'Dump trucks', DZ: 'Dozers', EX: 'Excavators', GR: 'Graders', LD: 'Loaders', PV: 'Pavers', RL: 'Rollers', SP: 'Scrapers', SS: 'Skid steers', TD: 'Trenchers', WC: 'Water carts' };
+function machineOpts(sel) {
+  const g = {}; S.cfg.machines.forEach(m => { const k = (String(m.id).match(/^[A-Z]+/) || ['Other'])[0]; (g[k] = g[k] || []).push(m); });
+  return Object.keys(g).sort().map(k => `<optgroup label="${esc(MCATS[k] || k)}">` + g[k].map(m => `<option value="${esc(m.id)}" ${m.id === sel ? 'selected' : ''}>${esc(m.name)}${m.desc ? ' · ' + esc(m.desc) : ''}</option>`).join('') + `</optgroup>`).join('');
+}
+const machineName = id => { const m = S.cfg.machines.find(x => x.id === id); return m ? m.name + (m.desc ? ' ' + m.desc : '') : ''; };
+const codeDesc = c => (S.cfg.codes.find(x => x.code === c) || {}).desc || '';
+const weekSheets = (from) => Object.values(S.sheets).filter(s => s.date >= from && s.date <= addDays(from, 6));
+
+function weekNav() {
+  const end = addDays(S.week, 6);
+  const lab = parse(S.week).getDate() + ' ' + MN[parse(S.week).getMonth()] + ' – ' + parse(end).getDate() + ' ' + MN[parse(end).getMonth()];
+  return `<div class="weeknav"><button class="navbtn" data-wk="-1" aria-label="Previous week">‹</button><b>Week of ${lab}${S.week === monday(today) ? ' · this week' : ''}</b><button class="navbtn" data-wk="1" aria-label="Next week">›</button></div>`;
+}
+function changeWeek(n) {
+  S.week = addDays(S.week, 7 * n);
+  const dow = (parse(S.day).getDay() + 6) % 7; S.day = addDays(S.week, dow);
+  subscribeWeek(); render();
+}
+
+function render() {
+  const acct = account();
+  if (!acct || acct.mustChange) {
+    $('tabs').innerHTML = ''; $('main').innerHTML = ''; $('btnRole').hidden = !acct; $('subLbl').textContent = 'Hours, job and job code';
+    if (acct && acct.mustChange) { if (!$('ovLogin').classList.contains('show') || lgMode !== 'change') showLogin('change'); }
+    else if (!token && S.loginReady && !$('ovLogin').classList.contains('show')) showLogin();
+    else if (token && !S.cfgReady) $('main').innerHTML = '<div class="empty">Loading…</div>';
+    return;
+  }
+  if (!S.cfgReady) { $('main').innerHTML = '<div class="empty">Loading…</div>'; return; }
+  S.role = acct.role || 'worker';
+  if (S.fixing && S.role === 'worker') S.fixing = null;
+  S.me = S.fixing ? S.fixing.worker : acct.id;
+  if (S.fixing) { S.view = 'enter'; S.day = S.fixing.date; if (S.week !== monday(S.fixing.date)) { S.week = monday(S.fixing.date); subscribeWeek(); } }
+  $('btnRole').hidden = false; $('subLbl').textContent = acct.name + ' · ' + (ROLES.find(r => r.k === S.role) || ROLES[0]).n;
+  const tabs = TABS.filter(t => t.r.includes(S.role || 'worker'));
+  if (!tabs.find(t => t.k === S.view)) S.view = 'enter';
+  $('tabs').innerHTML = tabs.map(t => `<button data-tab="${t.k}" class="${t.k === S.view ? 'on' : ''}">${t.n}</button>`).join('');
+  const m = $('main');
+  if (document.activeElement && m.contains(document.activeElement) && document.activeElement.matches('input,textarea')) return; // don't rebuild under a focused field
+  m.innerHTML = ({ enter: viewEnter, approve: viewApprove, report: viewReport, setup: viewSetup })[S.view]();
+}
+
+/* ---------- My hours ---------- */
+function viewEnter() {
+  const ws = S.cfg.workers;
+  let h = '';
+  if (S.fixing) {
+    const fn = workerName(S.fixing.worker);
+    h += `<div class="fixbar"><span>You're fixing ${esc(fn)}'s timesheet for ${nice(S.fixing.date)}. Changes save as you go.</span><button class="btn sec" id="fixUndo">Undo my changes</button><button class="btn pri" id="fixDone">Done, tell ${esc(fn.split(' ')[0])}</button></div>`;
+  } else h += noticesHtml();
+  h += weekNav();
+  let wkTot = 0;
+  h += `<div class="days">` + [0, 1, 2, 3, 4, 5, 6].map(i => {
+    const d = addDays(S.week, i), s = S.sheets[sheetId(S.me, d)], t = s ? dayTotal(s) : 0; wkTot += t;
+    return `<button class="day ${d === S.day ? 'on' : ''} ${d === today ? 'today' : ''}" data-day="${d}"><small>${DN[i]}</small><b>${parse(d).getDate()}</b><i>${t ? h2(t) + 'h' : '–'}</i><span class="dot ${s ? (calcStatus(s) !== 'approved' && flagOf(s) ? 'flag' : calcStatus(s)) : ''}"></span></button>`;
+  }).join('') + `</div>`;
+  h += `<p class="note" style="text-align:right;font-weight:700;font-size:16px">Week total <b style="color:var(--navy);font-size:20px">${h2(wkTot)} h</b></p>`;
+  const sh = S.sheets[sheetId(S.me, S.day)], lines = sh ? sh.lines : [], locked = (sh && calcStatus(sh) === 'approved' && !S.fixing);
+  const tot = sh ? +sh.total || 0 : 0, alloc = sumLines(lines);
+  h += `<div class="daytot"><h2>${nice(S.day)}${S.day === today ? ' · today' : ''}</h2></div>`;
+  if (sh && sh.editedBy && !S.fixing) h += `<div class="edited">Changed by ${esc(sh.editedBy)}${sh.editedAt ? ' on ' + nice(sh.editedAt.slice(0, 10)) : ''}</div>`;
+  if (sh && sh.status === 'part') { const okH = sumLines(sh.lines.filter(l => lineOk(sh, l))); h += `<div class="status part">Partly approved: ${h2(okH)} of ${h2(sumLines(sh.lines))} h approved. Approved lines can't be changed.</div>`; }
+  else if (sh && sh.status !== 'submitted') h += `<div class="status ${sh.status}">${STATUS[sh.status] || ''}${sh.status === 'query' && sh.qnote ? ': ' + esc(sh.qnote) : ''}${sh.status === 'approved' ? '. Ask your supervisor if it needs changing.' : ''}</div>`;
+  /* step 1: total hours */
+  h += `<div class="card"><h3>1. Start and finish times</h3>
+  <p class="note" style="margin-top:0">Your total hours are worked out from these.</p>
+  <div class="row3 times">
+    <div><label for="dStart">Start</label><select id="dStart" ${locked ? 'disabled' : ''}>${timeOpts(sh && sh.start || '')}</select></div>
+    <div><label for="dFinish">Finish</label><select id="dFinish" ${locked ? 'disabled' : ''}>${timeOpts(sh && sh.finish || '')}</select></div>
+    <div><label for="dBrk">Unpaid break</label><select id="dBrk" ${locked ? 'disabled' : ''}>${['0', '15', '30', '45', '60'].map(b => `<option value="${b}" ${b === String(sh && sh.brk != null && sh.brk !== '' ? sh.brk : '30') ? 'selected' : ''}>${b} min</option>`).join('')}</select></div>
+  </div>
+  <div class="calc"><span>Total hours worked</span><b id="dTotal">${tot ? h2(tot) + ' h' : '–'}</b></div></div>`;
+  /* step 2: split into job codes */
+  h += `<div class="card"><h3>2. Split it into job codes</h3>
+  <div class="alloc"><span>On job codes</span><b>${h2(alloc)} of ${h2(tot)} h</b></div>
+  <div class="track big"><i style="width:${tot ? Math.min(100, alloc / tot * 100).toFixed(1) : 0}%" class="${tot && Math.abs(alloc - tot) < .01 ? 'ok' : alloc > tot ? 'over' : ''}"></i></div>`;
+  const fl = sh ? flagOf(sh) : (null);
+  if (fl) h += `<div class="flagbox">${esc(fl)}</div>`;
+  else if (sh) h += `<div class="okbox">All ${h2(tot)} h are on job codes.</div>`;
+  h += lines.map((l, i) => { const lk = locked || (lineOk(sh, l) && !S.fixing); return `<button class="line ${lk ? 'locked' : ''}" data-line="${i}" ${lk ? 'disabled' : ''}><div class="hrs">${h2(l.hours)}<small> h</small></div><div class="tx"><b>${esc(l.code)} · ${esc(codeDesc(l.code) || 'Job code')}</b><span>${esc(siteName(l.site))}${l.machine ? ' · ' + esc(machineName(l.machine)) : ''}${l.note ? ' · ' + esc(l.note) : ''}</span></div>${lineOk(sh, l) ? `<span class="okb">✓ Approved${(l.okBy || sh.by) ? ' by ' + esc(l.okBy || sh.by) : ''}</span>` : lk ? '' : '<span class="go">›</span>'}</button>`; }).join('');
+  if (!locked) {
+    h += `<div class="btnrow"><button class="btn yel" id="addLine">+ Add job code</button>`;
+    if (!lines.length && !tot) h += `<button class="btn sec" id="copyLast">Copy my last day</button>`;
+    h += `</div>`;
+  }
+  return h + `</div>`;
+}
+/* Each job code line is approved on its own. Old days approved as a whole count every line as approved. */
+const lineOk = (s, l) => !!(l.ok || (s.status === 'approved' && !(s.lines || []).some(x => 'ok' in x)));
+function calcStatus(s) {
+  const ls = s.lines || [], n = ls.filter(l => lineOk(s, l)).length;
+  if (ls.length && n === ls.length) return 'approved';
+  if (s.status === 'query' && s.qnote) return 'query';
+  return n ? 'part' : 'submitted';
+}
+const scopeLines = s => (s.lines || []).filter(l => !S.approveSite || l.site === S.approveSite);
+function scopeStatus(s) {
+  const ls = scopeLines(s), n = ls.filter(l => lineOk(s, l)).length;
+  if (ls.length && n === ls.length) return 'approved';
+  if (s.status === 'query') return 'query';
+  return n ? 'part' : 'submitted';
+}
+const okWho = (s, l) => { const by = l.okBy || (l.ok ? '' : s.by) || ''; const at = l.okAt || (l.ok ? '' : s.updated) || ''; return (by ? by : '') + (at ? (by ? ', ' : '') + nice(at.slice(0, 10)) : ''); };
+const SHORT = { submitted: 'Waiting', part: 'Partly approved', approved: 'Approved', query: 'Queried' };
+function setLines(id, fn) {
+  const old = S.sheets[id]; if (!old) return;
+  const b = JSON.parse(JSON.stringify(old)), by = (account() || {}).name || S.role, at = new Date().toISOString();
+  b.lines.forEach((l, i) => { if (lineOk(old, old.lines[i])) { l.ok = true; } else delete l.ok; });
+  b.lines.forEach((l, i) => { const v = fn(l, i); if (v === true) { l.ok = true; l.okBy = by; l.okAt = at; } else if (v === false) { l.ok = false; delete l.okBy; delete l.okAt; } });
+  if (b.status === 'query' && b.lines.every(l => l.ok)) b.qnote = '';
+  b.status = calcStatus(Object.assign({}, b, { status: b.qnote ? b.status : 'submitted' }));
+  b.by = by; b.updated = at;
+  saveSheet(id, b); return old;
+}
+const dayTotal = s => s.total != null && s.total !== '' ? +s.total || 0 : sumLines(s.lines);
+function flagOf(s) {
+  const tot = dayTotal(s), a = sumLines(s.lines);
+  if (!s.lines || !s.lines.length) return tot ? `${h2(tot)} h worked but no job code yet. Add at least one job code.` : 'Enter your start and finish times and at least one job code.';
+  if (!tot) return 'Enter your start and finish times.';
+  if (a < tot - .001) return `${h2(tot)} h worked but only ${h2(a)} h on job codes. ${h2(tot - a)} h still to put on a job code.`;
+  if (a > tot + .001) return `${h2(a)} h on job codes is more than the ${h2(tot)} h worked. Take ${h2(a - tot)} h off.`;
+  return '';
+}
+
+/* day total: saved as it changes */
+function saveDay(patch) {
+  const id = sheetId(S.me, S.day), old = S.sheets[id];
+  if (old && old.status === 'approved') return;
+  const b = Object.assign({ worker: S.me, date: S.day, total: 0, start: '', finish: '', brk: '', lines: [] }, old ? JSON.parse(JSON.stringify(old)) : {}, patch);
+  if (old && old.total == null) b.total = patch.total != null ? patch.total : sumLines(b.lines);
+  b.qnote = ''; b.status = 'submitted'; b.status = calcStatus(b); b.updated = new Date().toISOString();
+  if (S.fixing) { b.editedBy = (account() || {}).name || 'Supervisor'; b.editedAt = b.updated; }
+  if (!(+b.total) && !b.lines.length && !b.start && !b.finish) return saveSheet(id, null);
+  return saveSheet(id, b);
+}
+function setTotal(v) { v = Math.max(0, Math.min(24, Math.round((+v || 0) * 100) / 100)); saveDay({ total: v }); }
+/* start and finish are picked in 30 minute steps */
+const HALF_HOURS = Array.from({ length: 48 }, (_, i) => pad(Math.floor(i / 2)) + ':' + (i % 2 ? '30' : '00'));
+const ampm = t => { const [h, m] = t.split(':').map(Number); return ((h + 11) % 12 + 1) + ':' + pad(m) + (h < 12 ? ' am' : ' pm'); };
+function timeOpts(v) {
+  const list = v && !HALF_HOURS.includes(v) ? [...HALF_HOURS, v].sort() : HALF_HOURS;
+  return `<option value="">Pick a time</option>` + list.map(t => `<option value="${t}" ${t === v ? 'selected' : ''}>${ampm(t)}</option>`).join('');
+}
+function timesChanged() {
+  const st = $('dStart').value, fi = $('dFinish').value, br = $('dBrk').value, a = toMin(st), b = toMin(fi), p = { start: st, finish: fi, brk: br };
+  p.total = 0; if (a != null && b != null) { let m = b - a; if (m < 0) m += 1440; m -= (+br || 0); if (m > 0) p.total = Math.round(m / 15) / 4; }
+  $('dTotal').textContent = p.total ? h2(p.total) + ' h' : '–';
+  saveDay(p);
+}
+
+/* entry form: one job code line */
+let F = null; // {idx, site, code, hours, machine, note, q}
+function openEntry(idx) {
+  const sh = S.sheets[sheetId(S.me, S.day)], l = sh && idx != null ? sh.lines[idx] : null;
+  const last = lsGet('last', {});
+  const left = sh ? Math.max(0, dayTotal(sh) - sumLines(sh.lines)) : 0;
+  F = l ? Object.assign({ idx, q: '', machine: '' }, l) : { idx: null, site: last.site || (S.cfg.sites[0] || {}).id || '', code: '', hours: left ? String(Math.round(left * 100) / 100) : '', machine: '', note: '', q: '' };
+  drawEntry(); $('ovEntry').classList.add('show');
+}
+function drawEntry() {
+  const codes = S.cfg.codes.filter(c => !F.q || (c.code + ' ' + c.desc).toLowerCase().includes(F.q.toLowerCase()));
+  const sh = S.sheets[sheetId(S.me, S.day)], others = sh ? sumLines(sh.lines.filter((_, i) => i !== F.idx)) : 0, tot = sh ? dayTotal(sh) : 0;
+  $('entryBody').innerHTML = `
+  <h2>${F.idx == null ? 'Add job code' : 'Change job code'}</h2>
+  <div class="sub">${esc(workerName(S.me))} · ${nice(S.day)}${tot ? ' · ' + h2(Math.max(0, tot - others)) + ' h left to split' : ''}</div>
+  <label class="f">Job</label>
+  <div class="opts" id="fSites">${S.cfg.sites.map(s => `<button class="opt ${s.id === F.site ? 'on' : ''}" data-site="${esc(s.id)}">${esc(s.name)}${s.sub ? `<small>${esc(s.sub)}</small>` : ''}</button>`).join('')}</div>
+  <label class="f" for="fQ">Job code <small>tap one, or type to search</small></label>
+  <input class="big" id="fQ" type="search" placeholder="Search code or description" value="${esc(F.q)}" autocomplete="off">
+  <div class="codes" id="fCodes" style="margin-top:8px">${codes.map(c => `<button class="opt ${c.code === F.code ? 'on' : ''}" data-code="${esc(c.code)}"><b>${esc(c.code)}</b>${esc(c.desc)}</button>`).join('') || '<div class="note">No code matches. The office can add codes in Setup.</div>'}</div>
+  <label class="f" for="fHours">Hours on this job code</label>
+  <div class="stepper"><button id="hMinus" aria-label="Less">−</button><input id="fHours" inputmode="decimal" value="${esc(F.hours)}" placeholder="0"><button id="hPlus" aria-label="More">+</button></div>
+  <div class="chips" id="hChips">${[1, 2, 4, 6, 8, 10].map(n => `<button class="chip ${+F.hours === n ? 'on' : ''}" data-h="${n}">${n} h</button>`).join('')}</div>
+  <label class="f" for="fMachine">Machine used <small>optional</small></label>
+  <select class="big" id="fMachine"><option value="">No machine</option>${machineOpts(F.machine)}</select>
+  <label class="f" for="fNote">Note <small>optional</small></label>
+  <textarea class="big" id="fNote" placeholder="e.g. Line 1 sewer, 6-1 to 8-1">${esc(F.note)}</textarea>
+  <div class="err" id="fErr"></div>
+  <div class="btnrow">${F.idx != null ? '<button class="btn red" id="fDel">Delete</button>' : ''}<button class="btn sec" id="fCancel">Cancel</button><button class="btn pri" id="fSave">Save</button></div>`;
+}
+function markChips() { document.querySelectorAll('#hChips .chip').forEach(c => c.classList.toggle('on', +c.dataset.h === +F.hours)); }
+$('entryBody').addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'fQ') { F.q = t.value; const pos = t.selectionStart; drawEntry(); const q = $('fQ'); q.focus(); try { q.setSelectionRange(pos, pos); } catch (x) {} }
+  else if (t.id === 'fHours') { F.hours = t.value.replace(',', '.'); markChips(); }
+  else if (t.id === 'fNote') F.note = t.value;
+});
+$('entryBody').addEventListener('change', e => { if (e.target.id === 'fMachine') F.machine = e.target.value; });
+$('entryBody').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.site) { F.site = b.dataset.site; document.querySelectorAll('#fSites .opt').forEach(o => o.classList.toggle('on', o === b)); }
+  else if (b.dataset.code) { F.code = b.dataset.code; document.querySelectorAll('#fCodes .opt').forEach(o => o.classList.toggle('on', o === b)); }
+  else if (b.dataset.h) { F.hours = b.dataset.h; $('fHours').value = F.hours; markChips(); }
+  else if (b.id === 'hMinus' || b.id === 'hPlus') { const v = Math.max(0, Math.min(24, (+F.hours || 0) + (b.id === 'hPlus' ? .25 : -.25))); F.hours = String(v); $('fHours').value = F.hours; markChips(); }
+  else if (b.id === 'fCancel') { $('ovEntry').classList.remove('show'); F = null; }
+  else if (b.id === 'fDel') { const id = sheetId(S.me, S.day), old = S.sheets[id]; const lines = old.lines.filter((_, i) => i !== F.idx); $('ovEntry').classList.remove('show'); F = null; saveDay({ lines }); toast('Job code removed', () => saveSheet(id, old)); }
+  else if (b.id === 'fSave') saveEntry();
+});
+function saveEntry() {
+  const hrs = +F.hours, err = $('fErr');
+  if (!F.site) return err.textContent = 'Pick the job.';
+  if (!F.code) return err.textContent = 'Pick the job code.';
+  if (!(hrs > 0) || hrs > 24) return err.textContent = 'Enter the hours (more than 0, up to 24).';
+  const id = sheetId(S.me, S.day), old = S.sheets[id], lines = old ? old.lines.map(l => Object.assign({}, l)) : [];
+  const line = { site: F.site, code: F.code, hours: Math.round(hrs * 100) / 100, machine: F.machine || '', note: (F.note || '').trim() };
+  if (F.idx == null) lines.push(line); else lines[F.idx] = line;
+  lsSet('last', { site: F.site });
+  $('ovEntry').classList.remove('show'); F = null;
+  saveDay({ lines });
+  const fl = flagOf(S.sheets[id] || {});
+  toast(fl ? 'Saved. ' + fl : `Saved · all hours on job codes`, () => saveSheet(id, old || null));
+}
+async function copyLast() {
+  let mine = Object.values(S.sheets).filter(s => s.worker === S.me && s.date < S.day).sort((a, b) => a.date < b.date ? 1 : -1)[0];
+  if (!mine) { try { mine = (await api('lastDay', { worker: S.me, before: S.day })).day; } catch (e) { if (!e.signedOut) toast(netErr(e) ? 'Can\'t reach the timesheet. Check signal.' : e.message); return; } }
+  if (!mine) return toast('No earlier day to copy.');
+  const lines = mine.lines.map(l => ({ site: l.site, code: l.code, hours: l.hours, machine: l.machine || '', note: '' }));
+  saveDay({ lines, total: dayTotal(mine), start: mine.start || '', finish: mine.finish || '', brk: mine.brk || '' });
+  toast(`Copied ${nice(mine.date)} · ${h2(dayTotal(mine))} h`, () => saveSheet(sheetId(S.me, S.day), null));
+}
+/* ---------- Approve ---------- */
+function viewApprove() {
+  const sites = S.cfg.sites;
+  let h = `<div class="bar">${regionBar()}<select class="big" id="apSite" style="max-width:360px"><option value="">All jobs</option>${sitesInView().map(s => `<option value="${esc(s.id)}" ${s.id === S.approveSite ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select><select class="big" id="apStatus" style="max-width:260px">${[['', 'Waiting and approved'], ['submitted', 'Waiting for approval'], ['approved', 'Approved'], ['query', 'Queried']].map(([k, n]) => `<option value="${k}" ${k === S.approveStatus ? 'selected' : ''}>${n}</option>`).join('')}</select></div>` + weekNav();
+  const rows = weekSheets(S.week).filter(apShow);
+  const waitL = rows.filter(s => !flagOf(s) && s.status !== 'query').reduce((a, s) => a + scopeLines(s).filter(l => !lineOk(s, l)).length, 0);
+  const waiting = rows.filter(s => !flagOf(s) && ['submitted', 'part'].includes(scopeStatus(s))).length, q = rows.filter(s => s.status === 'query').length, nf = rows.filter(s => scopeStatus(s) !== 'approved' && flagOf(s)).length;
+  const tot = rows.reduce((a, s) => a + jobHrs(s), 0);
+  h += `<div class="kpis"><div class="kpi"><b>${waiting}</b><span>days waiting</span></div><div class="kpi ${q + nf ? 'warn' : ''}"><b>${q + nf}</b><span>days queried or not adding up</span></div><div class="kpi"><b>${h2(tot)}</b><span>hours ${S.approveSite ? 'on this job' : ''} this week</span></div></div>`;
+  const ids = [...new Set(rows.map(s => s.worker))].sort((a, b) => workerName(a).localeCompare(workerName(b)));
+  if (!ids.length) return h + `<div class="empty">No ${S.approveStatus ? ({ submitted: 'waiting', approved: 'approved', query: 'queried' })[S.approveStatus] + ' ' : ''}hours for this week${S.approveSite ? ' on this job' : ''}.</div>`;
+  h += `<div class="card"><div class="wk"><div class="h n">Worker</div>${DN.map((d, i) => `<div class="h">${d}<br>${parse(addDays(S.week, i)).getDate()}</div>`).join('')}<div class="h">Total</div>`;
+  ids.forEach(w => {
+    let t = 0;
+    h += `<div class="n">${esc(workerName(w))}</div>`;
+    for (let i = 0; i < 7; i++) {
+      const s = S.sheets[sheetId(w, addDays(S.week, i))];
+      if (s && apShow(s)) { const v = jobHrs(s); t += v; h += `<button class="c ${scopeStatus(s) !== 'approved' && flagOf(s) ? 'flag' : scopeStatus(s)}" data-open="${esc(sheetId(w, s.date))}">${h2(v)}</button>`; }
+      else h += `<div class="c none">–</div>`;
+    }
+    h += `<div class="t">${h2(t)}</div>`;
+  });
+  h += `</div><p class="note">${S.approveSite ? 'Showing only hours booked to ' + esc(siteName(S.approveSite)) + '. ' : ''}Tap a day to approve its lines one by one. Yellow is waiting, green approved, half green partly approved, red queried, orange outlined means the job codes don't add up to the day's hours (fix or query those before approving).</p>`;
+  h += `<div class="btnrow"><button class="btn grn" id="apAll" ${waitL ? '' : 'disabled'}>Approve all ${waitL} waiting line${waitL === 1 ? '' : 's'}${S.approveSite ? ' on this job' : ''}</button></div></div>`;
+  h += `<div id="apDetail"></div>`;
+  return h;
+}
+let detailId = null;
+/* single-job view: only the hours booked to the chosen job count */
+const jobHrs = s => S.approveSite ? sumLines(s.lines.filter(l => l.site === S.approveSite)) : dayTotal(s);
+const apShow = s => sheetInView(s) && (!S.approveSite || s.lines.some(l => l.site === S.approveSite)) && (!S.approveStatus || (S.approveStatus === 'submitted' ? ['submitted', 'part'].includes(scopeStatus(s)) : scopeStatus(s) === S.approveStatus));
+function drawDetail() {
+  const el = $('apDetail'); if (!el) return;
+  const s = S.sheets[detailId]; if (!s) { el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="card"><h3>${esc(workerName(s.worker))} · ${nice(s.date)} · ${S.approveSite ? h2(jobHrs(s)) + ' h on this job' : h2(dayTotal(s)) + ' h worked'} <span class="pill ${scopeStatus(s)}">${SHORT[scopeStatus(s)]}</span></h3>
+  ${s.status === 'query' && s.qnote ? `<div class="status query">Query: ${esc(s.qnote)}</div>` : ''}${flagOf(s) ? `<div class="flagbox">${esc(flagOf(s))}</div>` : ''}
+  ${s.start ? `<p class="note">Times ${esc(s.start)}–${esc(s.finish)}${s.brk ? ', ' + esc(s.brk) + ' min break' : ''}</p>` : ''}
+  <div class="scroll"><table><tr><th></th><th class="num">Hours</th><th>Job</th><th>Code</th><th>Machine</th><th>Note</th></tr>${s.lines.map((l, i) => [l, i]).filter(([l]) => !S.approveSite || l.site === S.approveSite).map(([l, i]) => `<tr class="${lineOk(s, l) ? 'okrow' : ''}"><td>${lineOk(s, l) ? `<button class="lunok" data-lunok="${i}">✓ Undo</button>${okWho(s, l) ? `<div style="font-size:12px;color:var(--green);font-weight:700;margin-top:4px;white-space:nowrap">${esc(okWho(s, l))}</div>` : ''}` : `<button class="lok" data-lok="${i}" ${flagOf(s) ? 'disabled' : ''}>Approve</button>`}</td><td class="num"><b>${h2(l.hours)}</b></td><td>${esc(siteName(l.site))}</td><td>${esc(l.code)} ${esc(codeDesc(l.code))}</td><td>${esc(machineName(l.machine))}</td><td>${esc(l.note)}</td></tr>`).join('')}</table></div>
+  ${S.approveSite && dayTotal(s) - jobHrs(s) > 0.001 ? `<p class="note">Also ${h2(dayTotal(s) - jobHrs(s))} h on other jobs that day (${h2(dayTotal(s))} h worked in total). Those lines are approved separately.</p>` : ''}
+  ${flagOf(s) ? '<p class="note">Lines can be approved once the job codes add up to the hours worked.</p>' : ''}
+  <div class="btnrow">${scopeLines(s).some(l => !lineOk(s, l)) ? `<button class="btn grn" data-lokall="1" ${flagOf(s) ? 'disabled' : ''}>Approve ${scopeLines(s).filter(l => !lineOk(s, l)).length > 1 ? 'all ' + scopeLines(s).filter(l => !lineOk(s, l)).length + ' lines' : scopeLines(s).length > 1 ? 'the last line' : 'this line'}${S.approveSite ? ' on this job' : ''}</button>` : `<button class="btn sec" data-lunokall="1">Un-approve${S.approveSite ? ' this job\'s lines' : ' all lines'}</button>`}${s.status !== 'query' ? `<button class="btn red" data-query="${esc(detailId)}">Query</button>` : ''}${calcStatus(s) !== 'approved' && (flagOf(s) || s.status === 'query') ? `<button class="btn yel" data-fix="${esc(detailId)}">Edit to fix</button>` : ''}</div>${s.editedBy ? `<p class="note">Last changed by ${esc(s.editedBy)}.</p>` : ''}</div>`;
+}
+/* ---------- Supervisor fixes and notices to the worker ---------- */
+function changesText(a, b) {
+  if (!b) return 'Your day was cleared.';
+  const out = [], t = v => v ? ampm(v) : '–';
+  if ((a.start || '') !== (b.start || '') || (a.finish || '') !== (b.finish || '') || String(a.brk || '') !== String(b.brk || ''))
+    out.push(`Times changed to ${t(b.start)} to ${t(b.finish)}, ${b.brk || 0} min break (${h2(dayTotal(b))} h)`);
+  const key = l => [l.site, l.code, l.machine || ''].join('|'), la = a.lines || [], lb = b.lines || [];
+  const lab = l => `${l.code}${codeDesc(l.code) ? ' ' + codeDesc(l.code) : ''} at ${siteName(l.site)}`;
+  lb.forEach(l => { const m = la.find(x => key(x) === key(l)); if (!m) out.push(`Added ${h2(l.hours)} h on ${lab(l)}`); else if (+m.hours !== +l.hours) out.push(`${lab(l)} changed from ${h2(m.hours)} h to ${h2(l.hours)} h`); });
+  la.forEach(l => { if (!lb.find(x => key(x) === key(l))) out.push(`Removed ${h2(l.hours)} h on ${lab(l)}`); });
+  return out.length ? out.join('. ') + '.' : 'Notes or machines were updated.';
+}
+async function finishFix() {
+  const f = S.fixing; if (!f) return;
+  const now = S.sheets[f.id], by = (account() || {}).name || 'Your supervisor';
+  S.fixing = null; S.view = 'approve'; detailId = f.id;
+  const same = x => JSON.stringify([x.start || '', x.finish || '', String(x.brk || ''), x.lines || []]);
+  if (now && same(now) === same(f.orig)) { render(); drawDetail(); toast('Nothing was changed'); return; }
+  const n = { worker: f.worker, date: f.date, by, at: new Date().toISOString(), text: changesText(f.orig, now), seen: false };
+  await sendNotice(n); render(); drawDetail();
+  toast(`Saved. ${workerName(f.worker).split(' ')[0]} will see what changed next time they open the timesheet.`);
+}
+async function sendNotice(n) {
+  try { await api('sendNotice', { notice: n }); } catch (e) { if (!e.signedOut) toast('Saved, but the notice to the worker didn\'t send.'); }
+}
+function noticesHtml() {
+  return S.notices.filter(n => !n.seen && n.worker === S.me).sort((a, b) => a.at < b.at ? 1 : -1).map(n => `<div class="notice"><div><b>${esc(n.by)} changed your timesheet for ${nice(n.date)}</b>${esc(n.text)}<br><small>${nice(n.at.slice(0, 10))}</small></div><button data-seen="${esc(n.id)}">Got it</button></div>`).join('');
+}
+async function markSeen(id) {
+  const n = S.notices.find(x => x.id === id); if (!n) return; n.seen = true; render();
+  try { await api('seen', { id }); } catch (e) {}
+}
+function setStatus(id, status, qnote) {
+  const old = S.sheets[id]; if (!old) return;
+  saveSheet(id, Object.assign({}, old, { lines: old.lines.map(l => Object.assign({}, l)), status, qnote: qnote || '', by: (account() || {}).name || S.role, updated: new Date().toISOString() }));
+  return old;
+}
+let queryId = null;
+
+/* ---------- Totals & export ---------- */
+function reportRows() {
+  const out = [];
+  weekSheets(S.week).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : workerName(a.worker).localeCompare(workerName(b.worker))).forEach(s => s.lines.forEach(l => {
+    if ((!S.reportSite || l.site === S.reportSite) && (!viewRegion() || siteRegion(l.site) === viewRegion())) out.push({ date: s.date, worker: workerName(s.worker), site: siteName(l.site), code: l.code, desc: codeDesc(l.code), hours: +l.hours || 0, machine: machineName(l.machine), start: s.start || '', finish: s.finish || '', brk: s.start ? s.brk || '' : '', dayTotal: dayTotal(s), flag: flagOf(s), note: l.note || '', status: lineOk(s, l) ? 'approved' : s.status === 'query' ? 'query' : 'submitted', okBy: lineOk(s, l) ? (l.okBy || s.by || '') : '' });
+  }));
+  return out;
+}
+function barsOf(rows, key, label) {
+  const m = {}; rows.forEach(r => m[r[key]] = (m[r[key]] || 0) + r.hours);
+  const arr = Object.entries(m).sort((a, b) => b[1] - a[1]), max = arr.length ? arr[0][1] : 1;
+  return `<div class="card bars"><h3>${label}</h3>${arr.map(([k, v]) => `<div class="r"><div class="lab"><span>${esc(key === 'code' ? k + ' ' + codeDesc(k) : k)}</span><span>${h2(v)} h</span></div><div class="track"><i style="width:${(v / max * 100).toFixed(1)}%"></i></div></div>`).join('') || '<p class="note">Nothing yet.</p>'}</div>`;
+}
+function viewReport() {
+  const rows = reportRows(), tot = rows.reduce((a, r) => a + r.hours, 0);
+  const pending = rows.filter(r => r.status !== 'approved').reduce((a, r) => a + r.hours, 0);
+  let h = `<div class="bar">${regionBar()}<select class="big" id="rpSite" style="max-width:360px"><option value="">All jobs</option>${sitesInView().map(s => `<option value="${esc(s.id)}" ${s.id === S.reportSite ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div>` + weekNav();
+  h += `<div class="kpis"><div class="kpi"><b>${h2(tot)}</b><span>hours this week</span></div><div class="kpi"><b>${new Set(rows.map(r => r.worker)).size}</b><span>workers</span></div><div class="kpi ${pending ? 'warn' : ''}"><b>${h2(pending)}</b><span>hours not approved yet</span></div></div>`;
+  h += `<div class="dash">${barsOf(rows, 'code', 'Hours by job code')}${barsOf(rows, 'worker', 'Hours by worker')}${barsOf(rows.filter(r => r.machine), 'machine', 'Machine hours')}${S.reportSite ? '' : barsOf(rows, 'site', 'Hours by job')}</div>`;
+  h += `<div class="btnrow" style="margin-bottom:14px"><button class="btn pri" id="csvDl" ${rows.length ? '' : 'disabled'}>Download CSV for payroll</button><button class="btn sec" id="csvCopy" ${rows.length ? '' : 'disabled'}>Copy as table</button></div>`;
+  h += `<div class="scroll"><table><tr><th>Date</th><th>Worker</th><th>Job</th><th>Code</th><th class="num">Hours</th><th>Machine</th><th>Status</th><th>Approved by</th><th>Note</th></tr>${rows.map(r => `<tr><td>${nice(r.date)}</td><td>${esc(r.worker)}</td><td>${esc(r.site)}</td><td>${esc(r.code)} ${esc(r.desc)}</td><td class="num">${h2(r.hours)}</td><td>${esc(r.machine)}</td><td><span class="pill ${r.flag && r.status !== 'approved' ? 'query' : r.status}">${r.flag && r.status !== 'approved' ? 'Doesn\'t add up' : r.status === 'submitted' ? 'Waiting' : r.status === 'approved' ? 'Approved' : 'Queried'}</span></td><td>${esc(r.okBy)}</td><td>${esc(r.note)}</td></tr>`).join('') || '<tr><td colspan="9">No hours this week.</td></tr>'}</table></div>`;
+  return h;
+}
+function toCsv(rows, sep) {
+  const head = ['Date', 'Worker', 'Job', 'Job code', 'Code description', 'Hours', 'Machine', 'Day total hours', 'Start', 'Finish', 'Break (min)', 'Status', 'Approved by', 'Check', 'Note'];
+  const q = v => { v = String(v ?? ''); if (/^[=+\-@]/.test(v)) v = "'" + v; return sep === ',' && /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v.replace(/[\t\n]/g, ' '); };
+  return [head.join(sep)].concat(rows.map(r => [r.date, r.worker, r.site, r.code, r.desc, h2(r.hours), r.machine, h2(r.dayTotal), r.start, r.finish, r.brk, r.status === 'submitted' ? 'Waiting' : r.status, r.okBy, r.flag, r.note].map(q).join(sep))).join('\n');
+}
+function downloadCsv() {
+  const data = '\ufeff' + toCsv(reportRows(), ',');
+  try {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'JKW-timesheet-week-' + S.week + '.csv'; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  } catch (e) { copyTable(); }
+}
+async function copyTable() {
+  try { await navigator.clipboard.writeText(toCsv(reportRows(), '\t')); toast('Copied. Paste it into Excel.'); }
+  catch (e) { toast('Copy was blocked by the browser.'); }
+}
+
+/* ---------- Setup ---------- */
+function viewSetup() {
+  return `${S.sampleCodes ? '<p class="sample">Job codes are still samples. Put JKW\'s real codes in below and tap Save codes, then set "Sample job codes" to No in the Settings tab of the JKW Timesheets sheet.</p>' : ''}
+  ${peopleEditor()}
+  <div class="dash" style="margin-top:14px">${codesEditor()}${registerCard()}</div>`;
+}
+function registerCard() {
+  const lk = 'display:flex;align-items:center;justify-content:center;text-decoration:none';
+  return `<div class="card"><h3>Jobs, machines and people</h3><p class="note">These come from the JKW Register, so they match your other trackers. Add, rename or close a job, machine or person there, then tap Refresh.</p>
+  <p style="font-size:17px"><b>${S.cfg.sites.length}</b> active jobs · <b>${S.cfg.machines.length}</b> machines · <b>${S.cfg.workers.filter(w => w.fromRegister).length}</b> people</p>
+  <div class="btnrow"><a class="btn sec" style="${lk}" href="${esc(S.registerUrl)}" target="_blank" rel="noopener">Open the JKW Register</a><button class="btn pri" id="regRefresh">Refresh from Register</button></div>
+  <p class="note">Every saved day is also in the <a href="${esc(S.sheetUrl)}" target="_blank" rel="noopener">JKW Timesheets sheet</a>. Its Lines tab has one row per job code line.</p></div>`;
+}
+function codesEditor() {
+  return `<div class="card"><h3>Job codes</h3><p class="note">Shown with the description so workers pick the right one. Tap Save codes when you're done.</p><div class="lst">${S.cfg.codes.map((x, i) => `<div class="it"><input data-ci="${i}" data-f="code" value="${esc(x.code)}" placeholder="Code" aria-label="Code"><input data-ci="${i}" data-f="desc" value="${esc(x.desc)}" placeholder="Description" aria-label="Description"><button class="x" data-cdel="${i}" aria-label="Remove">×</button></div>`).join('')}</div><button class="add" id="codeAdd">+ Add</button><div class="btnrow"><button class="btn pri" id="codeSave">Save codes</button></div></div>`;
+}
+function peopleEditor() {
+  const ws = S.cfg.workers, nPw = ws.filter(w => w.hasPw).length;
+  return `<div class="card"><h3>People and logins</h3><p class="note">People come from the JKW Register (Operators tab). Use + Add person for office staff who aren't in the Register. Everyone signs in with their own username and password and only sees their own hours. Supervisors also approve and query the crew's days. Office can do everything, including this list. Untick "Can sign in" to stop someone using the timesheet. ${nPw} of ${ws.length} people have a password.</p>
+  <input class="big" id="pq" placeholder="Search name or username" style="margin-top:8px">
+  <div class="ppl">${ws.map((w, i) => `<div class="pr ${w.jkw ? '' : 'notjkw'}" data-s="${esc((w.name + ' ' + userOf(w) + ' ' + (w.trade || '')).toLowerCase())}">
+    ${w.fromRegister ? `<div style="font-weight:800;padding:0 4px">${esc(w.name)}</div>` : `<input data-pn="${i}" value="${esc(w.name)}" placeholder="Name" aria-label="Name">`}
+    <div style="color:var(--grey);font-weight:700;font-size:14px;padding:0 4px">${esc(w.trade || '')}</div>
+    <input data-pu="${i}" value="${esc(w.user || '')}" placeholder="${esc(uname(w.name) || 'username')}" aria-label="Username" autocapitalize="none" spellcheck="false">
+    <select data-pk="role" data-i="${i}" aria-label="Access">${ROLES.map(r => `<option value="${r.k}" ${r.k === (w.role || 'worker') ? 'selected' : ''}>${r.n}</option>`).join('')}</select>
+    <label class="chk"><input type="checkbox" data-pk="jkw" data-i="${i}" ${w.jkw ? 'checked' : ''}> Can sign in</label>
+    <button class="pw ${w.hasPw ? '' : 'none'}" data-setpw="${i}" ${w.isNew ? 'disabled' : ''}>${w.hasPw ? 'Reset password' : 'Set password'}</button>
+    ${w.fromRegister ? '<span></span>' : `<button class="x" data-pdel="${i}" aria-label="Remove ${esc(w.name)}" ${w.id === S.uid ? 'disabled style="opacity:.3"' : ''}>×</button>`}
+    ${w.role === 'super' || w.role === 'office' ? `<select data-preg="${i}" aria-label="Region they see" style="grid-column:1/-1">${['', ...regionNames()].map(r => `<option value="${esc(r)}" ${r === (w.region || '') ? 'selected' : ''}>${r ? 'Sees ' + esc(r) + ' only' : 'Sees all regions'}</option>`).join('')}</select>` : ''}
+    ${w.hasPw && w.mustChange ? '<small>Temporary password: they\'ll pick their own when they first sign in.</small>' : ''}</div>`).join('')}</div>
+  <div class="btnrow"><button class="btn sec" id="personAdd">+ Add person</button></div></div>`;
+}
+async function savePerson(i, patch) {
+  const w = S.cfg.workers[i]; if (!w) return;
+  const before = Object.assign({}, w);
+  Object.assign(w, patch);
+  if (w.isNew && !String(w.name || '').trim()) return;
+  setSync('wait', 'Saving…');
+  try {
+    const r = await api('savePerson', { person: { id: w.isNew ? null : w.id, name: w.name, user: w.user, role: w.role, region: w.region, jkw: w.jkw } });
+    Object.assign(w, r.person); delete w.isNew; setSync('', 'All saved');
+  } catch (e) {
+    if (e.signedOut) return;
+    if (w.isNew) S.cfg.workers.splice(i, 1); else Object.assign(w, before);
+    setSync('err', 'Not saved'); toast(netErr(e) ? 'Could not save. Check signal and try again.' : e.message);
+  }
+  render();
+}
+
+/* ---------- Main events ---------- */
+const main = $('main');
+main.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.pk) savePerson(+t.dataset.i, t.dataset.pk === 'jkw' ? { jkw: t.checked } : { role: t.value });
+  else if (t.dataset.pu != null) savePerson(+t.dataset.pu, { user: t.value });
+  else if (t.dataset.pn != null) { if (t.value.trim()) savePerson(+t.dataset.pn, { name: t.value.trim() }); }
+  else if (t.dataset.preg != null) savePerson(+t.dataset.preg, { region: t.value });
+  else if (t.id === 'dStart' || t.id === 'dFinish' || t.id === 'dBrk') timesChanged();
+  else if (t.id === 'regSel') { S.region = t.value; S.approveSite = ''; S.reportSite = ''; detailId = null; render(); }
+  else if (t.id === 'apStatus') { S.approveStatus = t.value; detailId = null; render(); }
+  else if (t.id === 'apSite') { S.approveSite = t.value; detailId = null; render(); }
+  else if (t.id === 'rpSite') { S.reportSite = t.value; render(); }
+});
+main.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'pq') { const q = t.value.trim().toLowerCase(); main.querySelectorAll('.pr').forEach(r => r.hidden = !!q && !r.dataset.s.includes(q)); return; }
+  if (t.dataset.ci != null) S.cfg.codes[+t.dataset.ci][t.dataset.f] = t.value;
+});
+main.addEventListener('focusout', e => { if (['dStart', 'dFinish'].includes(e.target.id) || (e.target.dataset && (e.target.dataset.ci != null || e.target.dataset.pu != null || e.target.dataset.pn != null))) setTimeout(() => { if (!main.contains(document.activeElement) || !document.activeElement.matches('input')) render(); }, 0); });
+main.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.setpw) openPw(+b.dataset.setpw);
+  else if (b.dataset.fix) { const s0 = S.sheets[b.dataset.fix]; if (!s0) return; S.fixing = { id: b.dataset.fix, worker: s0.worker, date: s0.date, orig: JSON.parse(JSON.stringify(s0)) }; render(); scrollTo(0, 0); }
+  else if (b.id === 'fixDone') finishFix();
+  else if (b.id === 'fixUndo') { const f = S.fixing; S.fixing = null; S.view = 'approve'; detailId = f.id; saveSheet(f.id, f.orig); drawDetail(); toast('Your changes were undone'); }
+  else if (b.dataset.seen) markSeen(b.dataset.seen);
+  else if (b.dataset.wk) { if (!S.fixing) changeWeek(+b.dataset.wk); }
+  else if (b.dataset.day) { if (S.fixing) { toast('You can only fix ' + nice(S.fixing.date) + ' here'); return; } S.day = b.dataset.day; render(); }
+  else if (b.dataset.line) openEntry(+b.dataset.line);
+  else if (b.id === 'addLine') openEntry(null);
+  else if (b.id === 'copyLast') copyLast();
+  else if (b.dataset.open) { detailId = b.dataset.open; drawDetail(); $('apDetail').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  else if (b.dataset.lok) { const id = detailId, k = +b.dataset.lok, old = setLines(id, (l, i) => i === k ? true : undefined); drawDetail(); toast('Line approved', () => { saveSheet(id, old); drawDetail(); }); }
+  else if (b.dataset.lunok) { const id = detailId, k = +b.dataset.lunok, old = setLines(id, (l, i) => i === k ? false : undefined); drawDetail(); toast('Line un-approved', () => { saveSheet(id, old); drawDetail(); }); }
+  else if (b.dataset.lokall) { const id = detailId, old = setLines(id, l => (!S.approveSite || l.site === S.approveSite) ? true : undefined); drawDetail(); toast('Approved', () => { saveSheet(id, old); drawDetail(); }); }
+  else if (b.dataset.lunokall) { const id = detailId, old = setLines(id, l => (!S.approveSite || l.site === S.approveSite) ? false : undefined); drawDetail(); toast('Un-approved', () => { saveSheet(id, old); drawDetail(); }); }
+  else if (b.dataset.query) { queryId = b.dataset.query; const s = S.sheets[queryId]; $('qSub').textContent = workerName(s.worker) + ' · ' + nice(s.date); $('qNote').value = ''; $('ovQuery').classList.add('show'); $('qNote').focus(); }
+  else if (b.id === 'apAll') {
+    const list = weekSheets(S.week).filter(s => !flagOf(s) && s.status !== 'query' && apShow(s) && scopeLines(s).some(l => !lineOk(s, l)));
+    let n = 0; list.forEach(s => n += scopeLines(s).filter(l => !lineOk(s, l)).length);
+    const olds = list.map(s => [sheetId(s.worker, s.date), s]);
+    olds.forEach(([id]) => setLines(id, l => (!S.approveSite || l.site === S.approveSite) ? true : undefined));
+    toast(`Approved ${n} line${n === 1 ? '' : 's'}${weekSheets(S.week).some(x => apShow(x) && scopeStatus(x) !== 'approved' && flagOf(x)) ? '. Days that don\'t add up were left for you to check.' : ''}`, () => { olds.forEach(([id, o]) => saveSheet(id, o)); });
+  }
+  else if (b.id === 'csvDl') downloadCsv();
+  else if (b.id === 'csvCopy') copyTable();
+  else if (b.id === 'codeAdd') { S.cfg.codes.push({ code: '', desc: '' }); render(); const ins = main.querySelectorAll('input[data-ci][data-f="code"]'); if (ins.length) ins[ins.length - 1].focus(); }
+  else if (b.dataset.cdel != null) { S.cfg.codes.splice(+b.dataset.cdel, 1); render(); toast('Removed. Tap Save codes to keep the change.'); }
+  else if (b.id === 'codeSave') {
+    const codes = S.cfg.codes.filter(c => String(c.code).trim());
+    const dup = codes.map(c => c.code.trim()).find((c, i, a) => a.indexOf(c) !== i);
+    if (dup) return toast('Code ' + dup + ' is in the list twice.');
+    b.disabled = true; setSync('wait', 'Saving…');
+    try { const r = await api('saveCodes', { codes }); S.cfg.codes = r.codes; setSync('', 'All saved'); toast('Job codes saved'); }
+    catch (e2) { if (!e2.signedOut) { setSync('err', 'Not saved'); toast(netErr(e2) ? 'Could not save. Check signal and try again.' : e2.message); } }
+    render();
+  }
+  else if (b.id === 'personAdd') { S.cfg.workers.push({ isNew: true, id: 'new' + Date.now(), name: '', trade: 'Office', user: '', role: 'worker', jkw: true, fromRegister: false }); render(); const ins = main.querySelectorAll('input[data-pn]'); if (ins.length) ins[ins.length - 1].focus(); }
+  else if (b.dataset.pdel != null) {
+    const i = +b.dataset.pdel, w = S.cfg.workers[i];
+    if (w.isNew) { S.cfg.workers.splice(i, 1); render(); return; }
+    if (!confirm('Remove ' + w.name + ' from the timesheet logins? Their saved hours stay in the sheet.')) return;
+    try { await api('removePerson', { id: w.id }); S.cfg.workers.splice(i, 1); toast('Removed ' + w.name); } catch (e2) { if (!e2.signedOut) toast(e2.message); }
+    render();
+  }
+  else if (b.id === 'regRefresh') {
+    b.disabled = true; setSync('wait', 'Loading…');
+    try { await api('refreshRegister'); await loadCfg(); setSync('', 'All saved'); toast('Up to date with the JKW Register'); } catch (e2) { if (!e2.signedOut) { setSync('err', 'Offline'); toast(e2.message); } }
+    render();
+  }
+});
+$('qCancel').addEventListener('click', () => $('ovQuery').classList.remove('show'));
+$('qSend').addEventListener('click', () => {
+  const n = $('qNote').value.trim(); if (!n) { $('qNote').focus(); return; }
+  setStatus(queryId, 'query', n); $('ovQuery').classList.remove('show'); drawDetail(); toast('Sent back to the worker');
+});
+
+boot();
+}
+</script>
+</body>
+</html>
