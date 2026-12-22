@@ -611,6 +611,20 @@ function setLines(id, fn) {
   saveSheet(id, b); return old;
 }
 const dayTotal = s => s.total != null && s.total !== '' ? +s.total || 0 : sumLines(s.lines);
+/* start, break and finish for each line, for keying into IFS. Lines run in the order listed and the break sits in the first one. Blank until the day adds up. */
+function lineTimes(s) {
+  const ls = s.lines || [], a = toMin(s.start), b = toMin(s.finish);
+  if (a == null || b == null || !ls.length || flagOf(s)) return ls.map(() => ({ start: '', brk: '', finish: '' }));
+  const hm = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ':' + pad(m % 60); };
+  let t = a;
+  return ls.map((l, i) => {
+    const brk = i ? 0 : +s.brk || 0, from = t; t += (+l.hours || 0) * 60 + brk;
+    return { start: hm(from), brk: String(brk), finish: i === ls.length - 1 ? s.finish : hm(t) };
+  });
+}
+const showTime = t => t ? ampm(t).replace(' ', '&nbsp;') : '–';
+const timeCells = t => `<td>${showTime(t.start)}</td><td class="num">${t.brk === '' ? '–' : t.brk}</td><td>${showTime(t.finish)}</td>`;
+const TIMES_NOTE = '<p class="note">Line times are worked out from the hours, in the order the lines are listed, with the break in the first line.</p>';
 function flagOf(s) {
   const tot = dayTotal(s), a = sumLines(s.lines);
   if (!s.lines || !s.lines.length) return tot ? `${h2(tot)} h worked but no job code yet. Add at least one job code.` : 'Enter your start and finish times and at least one job code.';
@@ -753,7 +767,8 @@ function drawDetail() {
   el.innerHTML = `<div class="card"><h3>${esc(workerName(s.worker))} · ${nice(s.date)} · ${S.approveSite ? h2(jobHrs(s)) + ' h on this job' : h2(dayTotal(s)) + ' h worked'} <span class="pill ${scopeStatus(s)}">${SHORT[scopeStatus(s)]}</span></h3>
   ${s.status === 'query' && s.qnote ? `<div class="status query">Query: ${esc(s.qnote)}</div>` : ''}${flagOf(s) ? `<div class="flagbox">${esc(flagOf(s))}</div>` : ''}
   ${s.start ? `<p class="note">Times ${esc(s.start)}–${esc(s.finish)}${s.brk ? ', ' + esc(s.brk) + ' min break' : ''}</p>` : ''}
-  <div class="scroll"><table><tr><th></th><th class="num">Hours</th><th>Job</th><th>Code</th><th>Machine</th><th>Note</th></tr>${s.lines.map((l, i) => [l, i]).filter(([l]) => !S.approveSite || l.site === S.approveSite).map(([l, i]) => `<tr class="${lineOk(s, l) ? 'okrow' : ''}"><td>${lineOk(s, l) ? `<button class="lunok" data-lunok="${i}">✓ Undo</button>${okWho(s, l) ? `<div style="font-size:12px;color:var(--green);font-weight:700;margin-top:4px;white-space:nowrap">${esc(okWho(s, l))}</div>` : ''}` : `<button class="lok" data-lok="${i}" ${flagOf(s) ? 'disabled' : ''}>Approve</button>`}</td><td class="num"><b>${h2(l.hours)}</b></td><td>${esc(siteName(l.site))}</td><td>${esc(l.code)} ${esc(codeDesc(l.code))}</td><td>${esc(machineName(l.machine))}</td><td>${esc(l.note)}</td></tr>`).join('')}</table></div>
+  <div class="scroll"><table><tr><th></th><th>Start</th><th class="num">Break</th><th>Finish</th><th class="num">Hours</th><th>Job</th><th>Code</th><th>Machine</th><th>Note</th></tr>${s.lines.map((l, i) => [l, i]).filter(([l]) => !S.approveSite || l.site === S.approveSite).map(([l, i]) => `<tr class="${lineOk(s, l) ? 'okrow' : ''}"><td>${lineOk(s, l) ? `<button class="lunok" data-lunok="${i}">✓ Undo</button>${okWho(s, l) ? `<div style="font-size:12px;color:var(--green);font-weight:700;margin-top:4px;white-space:nowrap">${esc(okWho(s, l))}</div>` : ''}` : `<button class="lok" data-lok="${i}" ${flagOf(s) ? 'disabled' : ''}>Approve</button>`}</td>${timeCells(lineTimes(s)[i])}<td class="num"><b>${h2(l.hours)}</b></td><td>${esc(siteName(l.site))}</td><td>${esc(l.code)} ${esc(codeDesc(l.code))}</td><td>${esc(machineName(l.machine))}</td><td>${esc(l.note)}</td></tr>`).join('')}</table></div>
+  ${s.start && !flagOf(s) ? TIMES_NOTE : ''}
   ${S.approveSite && dayTotal(s) - jobHrs(s) > 0.001 ? `<p class="note">Also ${h2(dayTotal(s) - jobHrs(s))} h on other jobs that day (${h2(dayTotal(s))} h worked in total). Those lines are approved separately.</p>` : ''}
   ${flagOf(s) ? '<p class="note">Lines can be approved once the job codes add up to the hours worked.</p>' : ''}
   <div class="btnrow">${scopeLines(s).some(l => !lineOk(s, l)) ? `<button class="btn grn" data-lokall="1" ${flagOf(s) ? 'disabled' : ''}>Approve ${scopeLines(s).filter(l => !lineOk(s, l)).length > 1 ? 'all ' + scopeLines(s).filter(l => !lineOk(s, l)).length + ' lines' : scopeLines(s).length > 1 ? 'the last line' : 'this line'}${S.approveSite ? ' on this job' : ''}</button>` : `<button class="btn sec" data-lunokall="1">Un-approve${S.approveSite ? ' this job\'s lines' : ' all lines'}</button>`}${s.status !== 'query' ? `<button class="btn red" data-query="${esc(detailId)}">Query</button>` : ''}${calcStatus(s) !== 'approved' && (flagOf(s) || s.status === 'query') ? `<button class="btn yel" data-fix="${esc(detailId)}">Edit to fix</button>` : ''}</div>${s.editedBy ? `<p class="note">Last changed by ${esc(s.editedBy)}.</p>` : ''}</div>`;
@@ -800,9 +815,9 @@ let queryId = null;
 /* ---------- Totals & export ---------- */
 function reportRows() {
   const out = [];
-  weekSheets(S.week).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : workerName(a.worker).localeCompare(workerName(b.worker))).forEach(s => s.lines.forEach(l => {
-    if ((!S.reportSite || l.site === S.reportSite) && (!viewRegion() || siteRegion(l.site) === viewRegion())) out.push({ date: s.date, worker: workerName(s.worker), site: siteName(l.site), code: l.code, desc: codeDesc(l.code), hours: +l.hours || 0, machine: machineName(l.machine), start: s.start || '', finish: s.finish || '', brk: s.start ? s.brk || '' : '', dayTotal: dayTotal(s), flag: flagOf(s), note: l.note || '', status: lineOk(s, l) ? 'approved' : s.status === 'query' ? 'query' : 'submitted', okBy: lineOk(s, l) ? (l.okBy || s.by || '') : '' });
-  }));
+  weekSheets(S.week).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : workerName(a.worker).localeCompare(workerName(b.worker))).forEach(s => { const lt = lineTimes(s); s.lines.forEach((l, i) => {
+    if ((!S.reportSite || l.site === S.reportSite) && (!viewRegion() || siteRegion(l.site) === viewRegion())) out.push({ date: s.date, worker: workerName(s.worker), site: siteName(l.site), code: l.code, desc: codeDesc(l.code), hours: +l.hours || 0, times: lt[i], machine: machineName(l.machine), start: s.start || '', finish: s.finish || '', brk: s.start ? s.brk || '' : '', dayTotal: dayTotal(s), flag: flagOf(s), note: l.note || '', status: lineOk(s, l) ? 'approved' : s.status === 'query' ? 'query' : 'submitted', okBy: lineOk(s, l) ? (l.okBy || s.by || '') : '' });
+  }); });
   return out;
 }
 function barsOf(rows, key, label) {
@@ -817,13 +832,13 @@ function viewReport() {
   h += `<div class="kpis"><div class="kpi"><b>${h2(tot)}</b><span>hours this week</span></div><div class="kpi"><b>${new Set(rows.map(r => r.worker)).size}</b><span>workers</span></div><div class="kpi ${pending ? 'warn' : ''}"><b>${h2(pending)}</b><span>hours not approved yet</span></div></div>`;
   h += `<div class="dash">${barsOf(rows, 'code', 'Hours by job code')}${barsOf(rows, 'worker', 'Hours by worker')}${barsOf(rows.filter(r => r.machine), 'machine', 'Machine hours')}${S.reportSite ? '' : barsOf(rows, 'site', 'Hours by job')}</div>`;
   h += `<div class="btnrow" style="margin-bottom:14px"><button class="btn pri" id="csvDl" ${rows.length ? '' : 'disabled'}>Download CSV for payroll</button><button class="btn sec" id="csvCopy" ${rows.length ? '' : 'disabled'}>Copy as table</button></div>`;
-  h += `<div class="scroll"><table><tr><th>Date</th><th>Worker</th><th>Job</th><th>Code</th><th class="num">Hours</th><th>Machine</th><th>Status</th><th>Approved by</th><th>Note</th></tr>${rows.map(r => `<tr><td>${nice(r.date)}</td><td>${esc(r.worker)}</td><td>${esc(r.site)}</td><td>${esc(r.code)} ${esc(r.desc)}</td><td class="num">${h2(r.hours)}</td><td>${esc(r.machine)}</td><td><span class="pill ${r.flag && r.status !== 'approved' ? 'query' : r.status}">${r.flag && r.status !== 'approved' ? 'Doesn\'t add up' : r.status === 'submitted' ? 'Waiting' : r.status === 'approved' ? 'Approved' : 'Queried'}</span></td><td>${esc(r.okBy)}</td><td>${esc(r.note)}</td></tr>`).join('') || '<tr><td colspan="9">No hours this week.</td></tr>'}</table></div>`;
+  h += `<div class="scroll"><table><tr><th>Date</th><th>Worker</th><th>Start</th><th class="num">Break</th><th>Finish</th><th>Job</th><th>Code</th><th class="num">Hours</th><th>Machine</th><th>Status</th><th>Approved by</th><th>Note</th></tr>${rows.map(r => `<tr><td>${nice(r.date)}</td><td>${esc(r.worker)}</td>${timeCells(r.times)}<td>${esc(r.site)}</td><td>${esc(r.code)} ${esc(r.desc)}</td><td class="num">${h2(r.hours)}</td><td>${esc(r.machine)}</td><td><span class="pill ${r.flag && r.status !== 'approved' ? 'query' : r.status}">${r.flag && r.status !== 'approved' ? 'Doesn\'t add up' : r.status === 'submitted' ? 'Waiting' : r.status === 'approved' ? 'Approved' : 'Queried'}</span></td><td>${esc(r.okBy)}</td><td>${esc(r.note)}</td></tr>`).join('') || '<tr><td colspan="12">No hours this week.</td></tr>'}</table></div>` + (rows.length ? TIMES_NOTE : '');
   return h;
 }
 function toCsv(rows, sep) {
-  const head = ['Date', 'Worker', 'Job', 'Job code', 'Code description', 'Hours', 'Machine', 'Day total hours', 'Start', 'Finish', 'Break (min)', 'Status', 'Approved by', 'Check', 'Note'];
+  const head = ['Date', 'Worker', 'Line start', 'Line break (min)', 'Line finish', 'Job', 'Job code', 'Code description', 'Hours', 'Machine', 'Day total hours', 'Day start', 'Day finish', 'Day break (min)', 'Status', 'Approved by', 'Check', 'Note'];
   const q = v => { v = String(v ?? ''); if (/^[=+\-@]/.test(v)) v = "'" + v; return sep === ',' && /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v.replace(/[\t\n]/g, ' '); };
-  return [head.join(sep)].concat(rows.map(r => [r.date, r.worker, r.site, r.code, r.desc, h2(r.hours), r.machine, h2(r.dayTotal), r.start, r.finish, r.brk, r.status === 'submitted' ? 'Waiting' : r.status, r.okBy, r.flag, r.note].map(q).join(sep))).join('\n');
+  return [head.join(sep)].concat(rows.map(r => [r.date, r.worker, r.times.start, r.times.brk, r.times.finish, r.site, r.code, r.desc, h2(r.hours), r.machine, h2(r.dayTotal), r.start, r.finish, r.brk, r.status === 'submitted' ? 'Waiting' : r.status, r.okBy, r.flag, r.note].map(q).join(sep))).join('\n');
 }
 function downloadCsv() {
   const data = '\ufeff' + toCsv(reportRows(), ',');
