@@ -648,11 +648,11 @@ function saveDay(patch) {
   return saveSheet(id, b);
 }
 function setTotal(v) { v = Math.max(0, Math.min(24, Math.round((+v || 0) * 100) / 100)); saveDay({ total: v }); }
-/* start and finish are picked in 30 minute steps */
-const HALF_HOURS = Array.from({ length: 48 }, (_, i) => pad(Math.floor(i / 2)) + ':' + (i % 2 ? '30' : '00'));
+/* start and finish are picked in 15 minute steps */
+const QUARTER_HOURS = Array.from({ length: 96 }, (_, i) => pad(Math.floor(i / 4)) + ':' + pad(i % 4 * 15));
 const ampm = t => { const [h, m] = t.split(':').map(Number); return ((h + 11) % 12 + 1) + ':' + pad(m) + (h < 12 ? ' am' : ' pm'); };
 function timeOpts(v) {
-  const list = v && !HALF_HOURS.includes(v) ? [...HALF_HOURS, v].sort() : HALF_HOURS;
+  const list = v && !QUARTER_HOURS.includes(v) ? [...QUARTER_HOURS, v].sort() : QUARTER_HOURS;
   return `<option value="">Pick a time</option>` + list.map(t => `<option value="${t}" ${t === v ? 'selected' : ''}>${ampm(t)}</option>`).join('');
 }
 function timesChanged() {
