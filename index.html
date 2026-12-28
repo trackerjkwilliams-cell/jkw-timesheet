@@ -173,6 +173,9 @@ tr.okrow td{background:#eef8f1}
 .notice button{min-height:48px;border-radius:12px;border:0;background:var(--navy);color:#fff;font-weight:800;padding:0 18px}
 .edited{font-size:14px;color:var(--grey);font-weight:700;margin:4px 0 8px}
 .flagbox{background:#fde8e8;color:var(--red);font-weight:800;border-radius:12px;padding:10px 14px;margin-bottom:10px;border-left:8px solid var(--red)}
+.askbox{background:#fff6cf;border-left:8px solid var(--yellow);border-radius:12px;padding:12px 14px;margin:10px 0}.askbox b{display:block}.askbox span{display:block;margin:4px 0 10px;font-size:15px}
+.asktag{background:#fff6cf;border-left:4px solid var(--yellow);border-radius:6px;padding:4px 8px;margin-top:6px;font-size:13px;font-weight:700}
+.askq{display:block;font-size:11px;font-weight:800;line-height:1.1}
 .okbox{background:#e3f4e8;color:var(--green);font-weight:800;border-radius:12px;padding:10px 14px;margin-bottom:10px}
 .dot.flag{background:var(--red);border-radius:2px}
 .wk .c.flag{background:#fff3dc;color:#a35b00;box-shadow:inset 0 0 0 2px var(--amber)}
@@ -691,21 +694,52 @@ function drawEntry() {
   <select class="big" id="fMachine"><option value="">No machine</option>${machineOpts(F.machine)}</select>
   <label class="f" for="fNote">Note <small>optional</small></label>
   <textarea class="big" id="fNote" placeholder="e.g. Line 1 sewer, 6-1 to 8-1">${esc(F.note)}</textarea>
+  <div id="fHint">${hintHTML()}</div>
   <div class="err" id="fErr"></div>
   <div class="btnrow">${F.idx != null ? '<button class="btn red" id="fDel">Delete</button>' : ''}<button class="btn sec" id="fCancel">Cancel</button><button class="btn pri" id="fSave">Save</button></div>`;
 }
+/* Cost code check: compares a line's note with the Keywords column of the Register's Cost Codes tab. Nothing is blocked, it only asks.
+   A code whose keywords include * is never questioned (supervision, variations and the like can cover any kind of work).
+   A keyword starting with ! is a strong one: it names the task itself, so "survey sewer line" reads as survey, not sewer. */
+const kwWords = t => String(t || '').toLowerCase().replace(/(\d)\.(\d)/g, '$1p$2').replace(/[^a-z0-9*]+/g, ' ').trim().split(' ').filter(Boolean).map(w => w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w);
+function kwScore(c, words) {
+  const hit = new Set(); let strong = 0;
+  String(c.kw || '').split(',').forEach(k => {
+    const ks = kwWords(k); if (!ks.length || ks[0] === '*') return;
+    for (let i = 0; i + ks.length <= words.length; i++) if (ks.every((w, j) => words[i + j] === w)) { ks.forEach((w, j) => hit.add(i + j)); if (/^\s*!/.test(k)) strong = 3; }
+  });
+  return hit.size + strong;
+}
+function codeHint(l) {
+  const words = kwWords(l && l.note), mine = l && S.cfg.codes.find(c => c.code === l.code);
+  if (!words.length || !mine || kwWords(mine.kw).includes('*')) return null;
+  const base = kwScore(mine, words), all = S.cfg.codes.filter(c => c !== mine).map(c => ({ c, n: kwScore(c, words) })).filter(x => x.n > base);
+  const top = Math.max(0, ...all.map(x => x.n)), best = all.filter(x => x.n === top).map(x => x.c);
+  return best.length && best.length <= 2 ? best : null;
+}
+const hintKey = () => F ? F.code + '|' + (F.note || '').trim() : '';
+function hintHTML() {
+  const h = F && F.keep !== hintKey() ? codeHint(F) : null;
+  if (!h) return '';
+  return `<div class="askbox"><b>Did you mean ${h.map(c => esc(c.code) + ' ' + esc(c.desc)).join(' or ')}?</b><span>Your note sounds like that, but you picked ${esc(F.code)} ${esc(codeDesc(F.code))}.</span><div class="btnrow">${h.map(c => `<button class="btn yel" data-usecode="${esc(c.code)}">Use ${esc(c.code)}</button>`).join('')}<button class="btn sec" id="fKeep">Keep ${esc(F.code)}</button></div></div>`;
+}
+const showHint = () => { const b = $('fHint'); if (b) b.innerHTML = hintHTML(); };
+/* true if a day still has a line waiting for approval whose note doesn't match its job code */
+const codeAsk = s => scopeLines(s).some(l => !lineOk(s, l) && codeHint(l));
 function markChips() { document.querySelectorAll('#hChips .chip').forEach(c => c.classList.toggle('on', +c.dataset.h === +F.hours)); }
 $('entryBody').addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'fQ') { F.q = t.value; const pos = t.selectionStart; drawEntry(); const q = $('fQ'); q.focus(); try { q.setSelectionRange(pos, pos); } catch (x) {} }
   else if (t.id === 'fHours') { F.hours = t.value.replace(',', '.'); markChips(); }
-  else if (t.id === 'fNote') F.note = t.value;
+  else if (t.id === 'fNote') { F.note = t.value; showHint(); }
 });
 $('entryBody').addEventListener('change', e => { if (e.target.id === 'fMachine') F.machine = e.target.value; });
 $('entryBody').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.site) { F.site = b.dataset.site; document.querySelectorAll('#fSites .opt').forEach(o => o.classList.toggle('on', o === b)); }
-  else if (b.dataset.code) { F.code = b.dataset.code; document.querySelectorAll('#fCodes .opt').forEach(o => o.classList.toggle('on', o === b)); }
+  else if (b.dataset.code) { F.code = b.dataset.code; document.querySelectorAll('#fCodes .opt').forEach(o => o.classList.toggle('on', o === b)); showHint(); }
+  else if (b.dataset.usecode) { F.code = b.dataset.usecode; F.q = ''; $('fErr').textContent = ''; drawEntry(); $('fHint').scrollIntoView({ block: 'center' }); }
+  else if (b.id === 'fKeep') { F.keep = hintKey(); $('fErr').textContent = ''; showHint(); }
   else if (b.dataset.h) { F.hours = b.dataset.h; $('fHours').value = F.hours; markChips(); }
   else if (b.id === 'hMinus' || b.id === 'hPlus') { const v = Math.max(0, Math.min(24, (+F.hours || 0) + (b.id === 'hPlus' ? .25 : -.25))); F.hours = String(v); $('fHours').value = F.hours; markChips(); }
   else if (b.id === 'fCancel') { $('ovEntry').classList.remove('show'); F = null; }
@@ -717,6 +751,7 @@ function saveEntry() {
   if (!F.site) return err.textContent = 'Pick the job.';
   if (!F.code) return err.textContent = 'Pick the job code.';
   if (!(hrs > 0) || hrs > 24) return err.textContent = 'Enter the hours (more than 0, up to 24).';
+  if (hintHTML()) { showHint(); $('fHint').scrollIntoView({ block: 'center' }); return err.textContent = 'Check the job code: use the suggested one or keep yours, then save.'; }
   const id = sheetId(S.me, S.day), old = S.sheets[id], lines = old ? old.lines.map(l => Object.assign({}, l)) : [];
   const line = { site: F.site, code: F.code, hours: Math.round(hrs * 100) / 100, machine: F.machine || '', note: (F.note || '').trim() };
   if (F.idx == null) lines.push(line); else lines[F.idx] = line;
@@ -739,7 +774,7 @@ function viewApprove() {
   const sites = S.cfg.sites;
   let h = `<div class="bar">${regionBar()}<select class="big" id="apSite" style="max-width:360px"><option value="">All jobs</option>${sitesInView().map(s => `<option value="${esc(s.id)}" ${s.id === S.approveSite ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select><select class="big" id="apStatus" style="max-width:260px">${[['', 'Waiting and approved'], ['submitted', 'Waiting for approval'], ['approved', 'Approved'], ['query', 'Queried']].map(([k, n]) => `<option value="${k}" ${k === S.approveStatus ? 'selected' : ''}>${n}</option>`).join('')}</select></div>` + weekNav();
   const rows = weekSheets(S.week).filter(apShow);
-  const waitL = rows.filter(s => !flagOf(s) && !isFuture(s) && s.status !== 'query').reduce((a, s) => a + scopeLines(s).filter(l => !lineOk(s, l)).length, 0);
+  const waitL = rows.filter(s => !flagOf(s) && !isFuture(s) && !codeAsk(s) && s.status !== 'query').reduce((a, s) => a + scopeLines(s).filter(l => !lineOk(s, l)).length, 0);
   const waiting = rows.filter(s => !flagOf(s) && ['submitted', 'part'].includes(scopeStatus(s))).length, q = rows.filter(s => s.status === 'query').length, nf = rows.filter(s => scopeStatus(s) !== 'approved' && flagOf(s)).length;
   const tot = rows.reduce((a, s) => a + jobHrs(s), 0);
   h += `<div class="kpis"><div class="kpi"><b>${waiting}</b><span>days waiting</span></div><div class="kpi ${q + nf ? 'warn' : ''}"><b>${q + nf}</b><span>days queried or not adding up</span></div><div class="kpi"><b>${h2(tot)}</b><span>hours ${S.approveSite ? 'on this job' : ''} this week</span></div></div>`;
@@ -751,12 +786,12 @@ function viewApprove() {
     h += `<div class="n">${esc(workerName(w))}</div>`;
     for (let i = 0; i < 7; i++) {
       const s = S.sheets[sheetId(w, addDays(S.week, i))];
-      if (s && apShow(s)) { const v = jobHrs(s); t += v; h += `<button class="c ${scopeStatus(s) !== 'approved' && flagOf(s) ? 'flag' : scopeStatus(s)}" data-open="${esc(sheetId(w, s.date))}">${h2(v)}</button>`; }
+      if (s && apShow(s)) { const v = jobHrs(s); t += v; h += `<button class="c ${scopeStatus(s) !== 'approved' && flagOf(s) ? 'flag' : scopeStatus(s)}" data-open="${esc(sheetId(w, s.date))}">${h2(v)}${codeAsk(s) ? '<small class="askq" title="Job code to check">code?</small>' : ''}</button>`; }
       else h += `<div class="c none">–</div>`;
     }
     h += `<div class="t">${h2(t)}</div>`;
   });
-  h += `</div><p class="note">${S.approveSite ? 'Showing only hours booked to ' + esc(siteName(S.approveSite)) + '. ' : ''}Tap a day to approve its lines one by one. Yellow is waiting, green approved, half green partly approved, red queried, orange outlined means the job codes don't add up to the day's hours (fix or query those before approving).${rows.some(s => isFuture(s) && scopeStatus(s) !== 'approved') ? ' <b>Future days can\'t be approved until the day comes.</b>' : ''}</p>`;
+  h += `</div><p class="note">${S.approveSite ? 'Showing only hours booked to ' + esc(siteName(S.approveSite)) + '. ' : ''}Tap a day to approve its lines one by one. Yellow is waiting, green approved, half green partly approved, red queried, orange outlined means the job codes don't add up to the day's hours (fix or query those before approving).${rows.some(s => isFuture(s) && scopeStatus(s) !== 'approved') ? ' <b>Future days can\'t be approved until the day comes.</b>' : ''}${rows.some(codeAsk) ? ' <b>Days marked code? have a job code that may not match the note. Open those and approve them yourself.</b>' : ''}</p>`;
   h += `<div class="btnrow"><button class="btn grn" id="apAll" ${waitL ? '' : 'disabled'}>Approve all ${waitL} waiting line${waitL === 1 ? '' : 's'}${S.approveSite ? ' on this job' : ''}</button></div></div>`;
   h += `<div id="apDetail"></div>`;
   return h;
@@ -771,7 +806,7 @@ function drawDetail() {
   el.innerHTML = `<div class="card"><h3>${esc(workerName(s.worker))} · ${nice(s.date)} · ${S.approveSite ? h2(jobHrs(s)) + ' h on this job' : h2(dayTotal(s)) + ' h worked'} <span class="pill ${scopeStatus(s)}">${SHORT[scopeStatus(s)]}</span></h3>
   ${s.status === 'query' && s.qnote ? `<div class="status query">Query: ${esc(s.qnote)}</div>` : ''}${flagOf(s) ? `<div class="flagbox">${esc(flagOf(s))}</div>` : ''}
   ${s.start ? `<p class="note">Times ${esc(s.start)}–${esc(s.finish)}${s.brk ? ', ' + esc(s.brk) + ' min break' : ''}</p>` : ''}
-  <div class="scroll"><table><tr><th></th><th>Start</th><th class="num">Break</th><th>Finish</th><th class="num">Hours</th><th>Job</th><th>Code</th><th>Machine</th><th>Note</th></tr>${s.lines.map((l, i) => [l, i]).filter(([l]) => !S.approveSite || l.site === S.approveSite).map(([l, i]) => `<tr class="${lineOk(s, l) ? 'okrow' : ''}"><td>${lineOk(s, l) ? `<button class="lunok" data-lunok="${i}">✓ Undo</button>${okWho(s, l) ? `<div style="font-size:12px;color:var(--green);font-weight:700;margin-top:4px;white-space:nowrap">${esc(okWho(s, l))}</div>` : ''}` : `<button class="lok" data-lok="${i}" ${flagOf(s) || isFuture(s) ? 'disabled' : ''}>Approve</button>`}</td>${timeCells(lineTimes(s)[i])}<td class="num"><b>${h2(l.hours)}</b></td><td>${esc(siteName(l.site))}</td><td>${esc(l.code)} ${esc(codeDesc(l.code))}</td><td>${esc(machineName(l.machine))}</td><td>${esc(l.note)}</td></tr>`).join('')}</table></div>
+  <div class="scroll"><table><tr><th></th><th>Start</th><th class="num">Break</th><th>Finish</th><th class="num">Hours</th><th>Job</th><th>Code</th><th>Machine</th><th>Note</th></tr>${s.lines.map((l, i) => [l, i]).filter(([l]) => !S.approveSite || l.site === S.approveSite).map(([l, i]) => `<tr class="${lineOk(s, l) ? 'okrow' : ''}"><td>${lineOk(s, l) ? `<button class="lunok" data-lunok="${i}">✓ Undo</button>${okWho(s, l) ? `<div style="font-size:12px;color:var(--green);font-weight:700;margin-top:4px;white-space:nowrap">${esc(okWho(s, l))}</div>` : ''}` : `<button class="lok" data-lok="${i}" ${flagOf(s) || isFuture(s) ? 'disabled' : ''}>Approve</button>`}</td>${timeCells(lineTimes(s)[i])}<td class="num"><b>${h2(l.hours)}</b></td><td>${esc(siteName(l.site))}</td><td>${esc(l.code)} ${esc(codeDesc(l.code))}${(h => h ? `<div class="asktag">Check code: note sounds like ${h.map(c => esc(c.code) + ' ' + esc(c.desc)).join(' or ')}</div>` : '')(!lineOk(s, l) && codeHint(l))}</td><td>${esc(machineName(l.machine))}</td><td>${esc(l.note)}</td></tr>`).join('')}</table></div>
   ${s.start && !flagOf(s) ? TIMES_NOTE : ''}
   ${S.approveSite && dayTotal(s) - jobHrs(s) > 0.001 ? `<p class="note">Also ${h2(dayTotal(s) - jobHrs(s))} h on other jobs that day (${h2(dayTotal(s))} h worked in total). Those lines are approved separately.</p>` : ''}
   ${flagOf(s) ? '<p class="note">Lines can be approved once the job codes add up to the hours worked.</p>' : ''}
@@ -821,7 +856,7 @@ let queryId = null;
 function reportRows() {
   const out = [];
   weekSheets(S.week).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : workerName(a.worker).localeCompare(workerName(b.worker))).forEach(s => { const lt = lineTimes(s); s.lines.forEach((l, i) => {
-    if ((!S.reportSite || l.site === S.reportSite) && (!viewRegion() || siteRegion(l.site) === viewRegion())) out.push({ date: s.date, worker: workerName(s.worker), site: siteName(l.site), code: l.code, desc: codeDesc(l.code), hours: +l.hours || 0, times: lt[i], machine: machineName(l.machine), start: s.start || '', finish: s.finish || '', brk: s.start ? s.brk || '' : '', dayTotal: dayTotal(s), flag: flagOf(s), note: l.note || '', status: lineOk(s, l) ? 'approved' : s.status === 'query' ? 'query' : 'submitted', okBy: lineOk(s, l) ? (l.okBy || s.by || '') : '' });
+    if ((!S.reportSite || l.site === S.reportSite) && (!viewRegion() || siteRegion(l.site) === viewRegion())) out.push({ date: s.date, worker: workerName(s.worker), site: siteName(l.site), code: l.code, desc: codeDesc(l.code), hours: +l.hours || 0, times: lt[i], machine: machineName(l.machine), start: s.start || '', finish: s.finish || '', brk: s.start ? s.brk || '' : '', dayTotal: dayTotal(s), flag: flagOf(s), ask: (h => h ? 'Check code: note sounds like ' + h.map(c => c.code + ' ' + c.desc).join(' or ') : '')(!lineOk(s, l) && codeHint(l)), note: l.note || '', status: lineOk(s, l) ? 'approved' : s.status === 'query' ? 'query' : 'submitted', okBy: lineOk(s, l) ? (l.okBy || s.by || '') : '' });
   }); });
   return out;
 }
@@ -843,7 +878,7 @@ function viewReport() {
 function toCsv(rows, sep) {
   const head = ['Date', 'Worker', 'Line start', 'Line break (min)', 'Line finish', 'Job', 'Job code', 'Code description', 'Hours', 'Machine', 'Day total hours', 'Day start', 'Day finish', 'Day break (min)', 'Status', 'Approved by', 'Check', 'Note'];
   const q = v => { v = String(v ?? ''); if (/^[=+\-@]/.test(v)) v = "'" + v; return sep === ',' && /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v.replace(/[\t\n]/g, ' '); };
-  return [head.join(sep)].concat(rows.map(r => [r.date, r.worker, r.times.start, r.times.brk, r.times.finish, r.site, r.code, r.desc, h2(r.hours), r.machine, h2(r.dayTotal), r.start, r.finish, r.brk, r.status === 'submitted' ? 'Waiting' : r.status, r.okBy, r.flag, r.note].map(q).join(sep))).join('\n');
+  return [head.join(sep)].concat(rows.map(r => [r.date, r.worker, r.times.start, r.times.brk, r.times.finish, r.site, r.code, r.desc, h2(r.hours), r.machine, h2(r.dayTotal), r.start, r.finish, r.brk, r.status === 'submitted' ? 'Waiting' : r.status, r.okBy, [r.flag, r.ask].filter(String).join(' '), r.note].map(q).join(sep))).join('\n');
 }
 function downloadCsv() {
   const data = '\ufeff' + toCsv(reportRows(), ',');
@@ -941,7 +976,7 @@ main.addEventListener('click', async e => {
   else if (b.dataset.lunokall) { const id = detailId, old = setLines(id, l => (!S.approveSite || l.site === S.approveSite) ? false : undefined); drawDetail(); toast('Un-approved', () => { saveSheet(id, old); drawDetail(); }); }
   else if (b.dataset.query) { queryId = b.dataset.query; const s = S.sheets[queryId]; $('qSub').textContent = workerName(s.worker) + ' · ' + nice(s.date); $('qNote').value = ''; $('ovQuery').classList.add('show'); $('qNote').focus(); }
   else if (b.id === 'apAll') {
-    const list = weekSheets(S.week).filter(s => !flagOf(s) && !isFuture(s) && s.status !== 'query' && apShow(s) && scopeLines(s).some(l => !lineOk(s, l)));
+    const list = weekSheets(S.week).filter(s => !flagOf(s) && !isFuture(s) && !codeAsk(s) && s.status !== 'query' && apShow(s) && scopeLines(s).some(l => !lineOk(s, l)));
     let n = 0; list.forEach(s => n += scopeLines(s).filter(l => !lineOk(s, l)).length);
     const olds = list.map(s => [sheetId(s.worker, s.date), s]);
     olds.forEach(([id]) => setLines(id, l => (!S.approveSite || l.site === S.approveSite) ? true : undefined));
