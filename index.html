@@ -267,7 +267,7 @@ main{padding:12px 10px 120px}
 const API_URL = 'https://script.google.com/macros/s/AKfycbxXNDGRUhC3SanxT8ZJYbSdX3CwNJ4eo1-d_eVF_pEoD3SzLJKrrg7gTXg1kD-uu-Z6/exec';
 const ROLES = [
   { k: 'worker', n: 'Worker', d: 'Enter your own hours' },
-  { k: 'super', n: 'Supervisor / foreman', d: 'Enter hours, approve or query the crew\'s days' },
+  { k: 'super', n: 'Foreman/Engineer', d: 'Enter hours, approve or query the crew\'s days' },
   { k: 'office', n: 'Office / payroll', d: 'Everything, plus weekly totals, export and setup' }
 ];
 const TABS = [
@@ -560,7 +560,7 @@ function viewEnter() {
   h += `<div class="daytot"><h2>${nice(S.day)}${S.day === today ? ' · today' : ''}</h2></div>`;
   if (sh && sh.editedBy && !S.fixing) h += `<div class="edited">Changed by ${esc(sh.editedBy)}${sh.editedAt ? ' on ' + nice(sh.editedAt.slice(0, 10)) : ''}</div>`;
   if (sh && sh.status === 'part') { const okH = sumLines(sh.lines.filter(l => lineOk(sh, l))); h += `<div class="status part">Partly approved: ${h2(okH)} of ${h2(sumLines(sh.lines))} h approved. Approved lines can't be changed.</div>`; }
-  else if (sh && sh.status !== 'submitted') h += `<div class="status ${sh.status}">${STATUS[sh.status] || ''}${sh.status === 'query' && sh.qnote ? ': ' + esc(sh.qnote) : ''}${sh.status === 'approved' ? '. Ask your supervisor if it needs changing.' : ''}</div>`;
+  else if (sh && sh.status !== 'submitted') h += `<div class="status ${sh.status}">${STATUS[sh.status] || ''}${sh.status === 'query' && sh.qnote ? ': ' + esc(sh.qnote) : ''}${sh.status === 'approved' ? '. Ask your foreman or engineer if it needs changing.' : ''}</div>`;
   /* step 1: total hours */
   h += `<div class="card"><h3>1. Start and finish times</h3>
   <p class="note" style="margin-top:0">Your total hours are worked out from these.</p>
@@ -643,7 +643,7 @@ function saveDay(patch) {
   const b = Object.assign({ worker: S.me, date: S.day, total: 0, start: '', finish: '', brk: '', lines: [] }, old ? JSON.parse(JSON.stringify(old)) : {}, patch);
   if (old && old.total == null) b.total = patch.total != null ? patch.total : sumLines(b.lines);
   b.qnote = ''; b.status = 'submitted'; b.status = calcStatus(b); b.updated = new Date().toISOString();
-  if (S.fixing) { b.editedBy = (account() || {}).name || 'Supervisor'; b.editedAt = b.updated; }
+  if (S.fixing) { b.editedBy = (account() || {}).name || 'Foreman/Engineer'; b.editedAt = b.updated; }
   if (!(+b.total) && !b.lines.length && !b.start && !b.finish) return saveSheet(id, null);
   return saveSheet(id, b);
 }
@@ -789,7 +789,7 @@ function changesText(a, b) {
 }
 async function finishFix() {
   const f = S.fixing; if (!f) return;
-  const now = S.sheets[f.id], by = (account() || {}).name || 'Your supervisor';
+  const now = S.sheets[f.id], by = (account() || {}).name || 'Your foreman or engineer';
   S.fixing = null; S.view = 'approve'; detailId = f.id;
   const same = x => JSON.stringify([x.start || '', x.finish || '', String(x.brk || ''), x.lines || []]);
   if (now && same(now) === same(f.orig)) { render(); drawDetail(); toast('Nothing was changed'); return; }
@@ -873,7 +873,7 @@ function codesEditor() {
 }
 function peopleEditor() {
   const ws = S.cfg.workers, nPw = ws.filter(w => w.hasPw).length;
-  return `<div class="card"><h3>People and logins</h3><p class="note">People come from the JKW Register (Operators tab). Use + Add person for office staff who aren't in the Register. Everyone signs in with their own username and password and only sees their own hours. Supervisors also approve and query the crew's days. Office can do everything, including this list. Untick "Can sign in" to stop someone using the timesheet. ${nPw} of ${ws.length} people have a password.</p>
+  return `<div class="card"><h3>People and logins</h3><p class="note">People come from the JKW Register (Operators tab). Use + Add person for office staff who aren't in the Register. Everyone signs in with their own username and password and only sees their own hours. Foremen and engineers also approve and query the crew's days. Office can do everything, including this list. Untick "Can sign in" to stop someone using the timesheet. ${nPw} of ${ws.length} people have a password.</p>
   <input class="big" id="pq" placeholder="Search name or username" style="margin-top:8px">
   <div class="ppl">${ws.map((w, i) => `<div class="pr ${w.jkw ? '' : 'notjkw'}" data-s="${esc((w.name + ' ' + userOf(w) + ' ' + (w.trade || '')).toLowerCase())}">
     ${w.fromRegister ? `<div style="font-weight:800;padding:0 4px">${esc(w.name)}</div>` : `<input data-pn="${i}" value="${esc(w.name)}" placeholder="Name" aria-label="Name">`}
@@ -986,7 +986,7 @@ boot();
 }
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
-<script>window.JKW_HOWTO={"app": "JKW Timesheet", "steps": [{"t": "Sign in", "say": "Open JKW Timesheet and sign in with the username and password on your login card. The first time, you'll pick your own password.", "chips": ["Username", "Password", "Sign in"]}, {"t": "Pick the day", "say": "Today is shown first. Use the days along the top to fill in or check another day this week.", "chips": ["Mon", "Tue", "~Today"]}, {"t": "1. Start and finish times", "say": "Put in when you started, when you finished, and your unpaid break. The app works out your total hours.", "chips": ["Start 6:30", "Finish 4:30", "Unpaid break 30 min"]}, {"t": "2. Split it into job codes", "say": "Tap Add job code for each job you worked on. Pick the job, the job code and the hours. Add the machine you used and a note if you need to.", "chips": ["+ Add job code", "Job", "Job code", "Hours on this job code"]}, {"t": "Make the hours add up", "say": "The job code hours need to add up to your total for the day. The app shows you if they don't. Then tap Save.", "chips": ["8.5 h of 8.5 h", "Save"]}, {"t": "Same as yesterday?", "say": "If today was like your last day, tap Copy my last day, change anything that's different, and save.", "chips": ["Copy my last day"]}, {"t": "If your supervisor has a question", "say": "Your supervisor can approve your day or send it back with a question. If it comes back, read the note, tap Edit to fix, and save it again.", "chips": ["Query", "~Edit to fix", "Save"]}, {"t": "Supervisors: approve the days", "say": "Supervisors see everyone's days. Check each one, then tap Approve, or tap Query and say what needs fixing.", "chips": ["Approve", "~Query"]}, {"t": "Office: send to payroll", "say": "The office can copy the approved hours as a table, or download them for payroll.", "chips": ["Copy as table", "Download CSV for payroll"]}, {"t": "Keep it on your phone", "say": "On Android, open the menu in Chrome and tap Install app. On iPhone, tap Share, then Add to Home Screen. It then opens like any other app.", "chips": ["Install app", "~Add to Home Screen"]}]};</script>
+<script>window.JKW_HOWTO={"app": "JKW Timesheet", "steps": [{"t": "Sign in", "say": "Open JKW Timesheet and sign in with the username and password on your login card. The first time, you'll pick your own password.", "chips": ["Username", "Password", "Sign in"]}, {"t": "Pick the day", "say": "Today is shown first. Use the days along the top to fill in or check another day this week.", "chips": ["Mon", "Tue", "~Today"]}, {"t": "1. Start and finish times", "say": "Put in when you started, when you finished, and your unpaid break. The app works out your total hours.", "chips": ["Start 6:30", "Finish 4:30", "Unpaid break 30 min"]}, {"t": "2. Split it into job codes", "say": "Tap Add job code for each job you worked on. Pick the job, the job code and the hours. Add the machine you used and a note if you need to.", "chips": ["+ Add job code", "Job", "Job code", "Hours on this job code"]}, {"t": "Make the hours add up", "say": "The job code hours need to add up to your total for the day. The app shows you if they don't. Then tap Save.", "chips": ["8.5 h of 8.5 h", "Save"]}, {"t": "Same as yesterday?", "say": "If today was like your last day, tap Copy my last day, change anything that's different, and save.", "chips": ["Copy my last day"]}, {"t": "If your foreman or engineer has a question", "say": "Your foreman or engineer can approve your day or send it back with a question. If it comes back, read the note, tap Edit to fix, and save it again.", "chips": ["Query", "~Edit to fix", "Save"]}, {"t": "Foremen and engineers: approve the days", "say": "Foremen and engineers see everyone's days. Check each one, then tap Approve, or tap Query and say what needs fixing.", "chips": ["Approve", "~Query"]}, {"t": "Office: send to payroll", "say": "The office can copy the approved hours as a table, or download them for payroll.", "chips": ["Copy as table", "Download CSV for payroll"]}, {"t": "Keep it on your phone", "say": "On Android, open the menu in Chrome and tap Install app. On iPhone, tap Share, then Add to Home Screen. It then opens like any other app.", "chips": ["Install app", "~Add to Home Screen"]}]};</script>
 <script>/* JKW how-to walkthrough: a short guided video with captions and a voice-over (the phone's own voice).
    Add window.JKW_HOWTO = { app, steps: [{ t: title, say: what the voice says, chips: [buttons to show] }] } before this script. */
 (function(){
