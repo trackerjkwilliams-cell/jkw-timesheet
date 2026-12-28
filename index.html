@@ -309,7 +309,6 @@ const S = {
   meAcct: null,
   hasOffice: true,
   loginReady: false,
-  sampleCodes: false,
   sheets: {},           // id -> {worker,date,lines,status,qnote,by,updated}
   readOnly: false,
   approveSite: '',
@@ -376,7 +375,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && S.
 async function loadCfg() {
   const r = await api('boot');
   S.cfg = Object.assign({ regions: [], sites: [], codes: [], workers: [], machines: [] }, r.cfg);
-  S.meAcct = r.me; S.uid = r.me.id; S.sampleCodes = r.sampleCodes; S.registerUrl = r.registerUrl; S.sheetUrl = r.sheetUrl;
+  S.meAcct = r.me; S.uid = r.me.id; S.registerUrl = r.registerUrl; S.sheetUrl = r.sheetUrl;
   S.cfgReady = true;
 }
 async function boot() {
@@ -681,7 +680,7 @@ function drawEntry() {
   <div class="opts" id="fSites">${S.cfg.sites.map(s => `<button class="opt ${s.id === F.site ? 'on' : ''}" data-site="${esc(s.id)}">${esc(s.name)}${s.sub ? `<small>${esc(s.sub)}</small>` : ''}</button>`).join('')}</div>
   <label class="f" for="fQ">Job code <small>tap one, or type to search</small></label>
   <input class="big" id="fQ" type="search" placeholder="Search code or description" value="${esc(F.q)}" autocomplete="off">
-  <div class="codes" id="fCodes" style="margin-top:8px">${codes.map(c => `<button class="opt ${c.code === F.code ? 'on' : ''}" data-code="${esc(c.code)}"><b>${esc(c.code)}</b>${esc(c.desc)}</button>`).join('') || '<div class="note">No code matches. The office can add codes in Setup.</div>'}</div>
+  <div class="codes" id="fCodes" style="margin-top:8px">${codes.map(c => `<button class="opt ${c.code === F.code ? 'on' : ''}" data-code="${esc(c.code)}"><b>${esc(c.code)}</b>${esc(c.desc)}</button>`).join('') || '<div class="note">No code matches. The office can add codes in the JKW Register.</div>'}</div>
   <label class="f" for="fHours">Hours on this job code</label>
   <div class="stepper"><button id="hMinus" aria-label="Less">−</button><input id="fHours" inputmode="decimal" value="${esc(F.hours)}" placeholder="0"><button id="hPlus" aria-label="More">+</button></div>
   <div class="chips" id="hChips">${[1, 2, 4, 6, 8, 10].map(n => `<button class="chip ${+F.hours === n ? 'on' : ''}" data-h="${n}">${n} h</button>`).join('')}</div>
@@ -857,19 +856,15 @@ async function copyTable() {
 
 /* ---------- Setup ---------- */
 function viewSetup() {
-  return `${S.sampleCodes ? '<p class="sample">Job codes are still samples. Put JKW\'s real codes in below and tap Save codes, then set "Sample job codes" to No in the Settings tab of the JKW Timesheets sheet.</p>' : ''}
-  ${peopleEditor()}
-  <div class="dash" style="margin-top:14px">${codesEditor()}${registerCard()}</div>`;
+  return `  ${peopleEditor()}
+  <div class="dash" style="margin-top:14px">${registerCard()}</div>`;
 }
 function registerCard() {
   const lk = 'display:flex;align-items:center;justify-content:center;text-decoration:none';
-  return `<div class="card"><h3>Jobs, machines and people</h3><p class="note">These come from the JKW Register, so they match your other trackers. Add, rename or close a job, machine or person there, then tap Refresh.</p>
-  <p style="font-size:17px"><b>${S.cfg.sites.length}</b> active jobs · <b>${S.cfg.machines.length}</b> machines · <b>${S.cfg.workers.filter(w => w.fromRegister).length}</b> people</p>
+  return `<div class="card"><h3>Jobs, cost codes, machines and people</h3><p class="note">These come from the JKW Register, so they match your other trackers. Add, rename or close a job, cost code, machine or person there, then tap Refresh. They can't be changed in the timesheet.</p>
+  <p style="font-size:17px"><b>${S.cfg.sites.length}</b> active jobs · <b>${S.cfg.codes.length}</b> cost codes · <b>${S.cfg.machines.length}</b> machines · <b>${S.cfg.workers.filter(w => w.fromRegister).length}</b> people</p>
   <div class="btnrow"><a class="btn sec" style="${lk}" href="${esc(S.registerUrl)}" target="_blank" rel="noopener">Open the JKW Register</a><button class="btn pri" id="regRefresh">Refresh from Register</button></div>
   <p class="note">Every saved day is also in the <a href="${esc(S.sheetUrl)}" target="_blank" rel="noopener">JKW Timesheets sheet</a>. Its Lines tab has one row per job code line.</p></div>`;
-}
-function codesEditor() {
-  return `<div class="card"><h3>Job codes</h3><p class="note">Shown with the description so workers pick the right one. Tap Save codes when you're done.</p><div class="lst">${S.cfg.codes.map((x, i) => `<div class="it"><input data-ci="${i}" data-f="code" value="${esc(x.code)}" placeholder="Code" aria-label="Code"><input data-ci="${i}" data-f="desc" value="${esc(x.desc)}" placeholder="Description" aria-label="Description"><button class="x" data-cdel="${i}" aria-label="Remove">×</button></div>`).join('')}</div><button class="add" id="codeAdd">+ Add</button><div class="btnrow"><button class="btn pri" id="codeSave">Save codes</button></div></div>`;
 }
 function peopleEditor() {
   const ws = S.cfg.workers, nPw = ws.filter(w => w.hasPw).length;
@@ -921,9 +916,8 @@ main.addEventListener('change', e => {
 main.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'pq') { const q = t.value.trim().toLowerCase(); main.querySelectorAll('.pr').forEach(r => r.hidden = !!q && !r.dataset.s.includes(q)); return; }
-  if (t.dataset.ci != null) S.cfg.codes[+t.dataset.ci][t.dataset.f] = t.value;
 });
-main.addEventListener('focusout', e => { if (['dStart', 'dFinish'].includes(e.target.id) || (e.target.dataset && (e.target.dataset.ci != null || e.target.dataset.pu != null || e.target.dataset.pn != null))) setTimeout(() => { if (!main.contains(document.activeElement) || !document.activeElement.matches('input')) render(); }, 0); });
+main.addEventListener('focusout', e => { if (['dStart', 'dFinish'].includes(e.target.id) || (e.target.dataset && (e.target.dataset.pu != null || e.target.dataset.pn != null))) setTimeout(() => { if (!main.contains(document.activeElement) || !document.activeElement.matches('input')) render(); }, 0); });
 main.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.setpw) openPw(+b.dataset.setpw);
@@ -951,17 +945,6 @@ main.addEventListener('click', async e => {
   }
   else if (b.id === 'csvDl') downloadCsv();
   else if (b.id === 'csvCopy') copyTable();
-  else if (b.id === 'codeAdd') { S.cfg.codes.push({ code: '', desc: '' }); render(); const ins = main.querySelectorAll('input[data-ci][data-f="code"]'); if (ins.length) ins[ins.length - 1].focus(); }
-  else if (b.dataset.cdel != null) { S.cfg.codes.splice(+b.dataset.cdel, 1); render(); toast('Removed. Tap Save codes to keep the change.'); }
-  else if (b.id === 'codeSave') {
-    const codes = S.cfg.codes.filter(c => String(c.code).trim());
-    const dup = codes.map(c => c.code.trim()).find((c, i, a) => a.indexOf(c) !== i);
-    if (dup) return toast('Code ' + dup + ' is in the list twice.');
-    b.disabled = true; setSync('wait', 'Saving…');
-    try { const r = await api('saveCodes', { codes }); S.cfg.codes = r.codes; setSync('', 'All saved'); toast('Job codes saved'); }
-    catch (e2) { if (!e2.signedOut) { setSync('err', 'Not saved'); toast(netErr(e2) ? 'Could not save. Check signal and try again.' : e2.message); } }
-    render();
-  }
   else if (b.id === 'personAdd') { S.cfg.workers.push({ isNew: true, id: 'new' + Date.now(), name: '', trade: 'Office', user: '', role: 'worker', jkw: true, fromRegister: false }); render(); const ins = main.querySelectorAll('input[data-pn]'); if (ins.length) ins[ins.length - 1].focus(); }
   else if (b.dataset.pdel != null) {
     const i = +b.dataset.pdel, w = S.cfg.workers[i];
